@@ -7,6 +7,9 @@ import {
 import { motion, AnimatePresence } from "motion/react";
 import { MatchAuditEntry } from "../types";
 import HattrickLogoModal from "./HattrickLogoModal";
+import PredictionQRCodePage from "./PredictionQRCodePage";
+import fayoHeroBannerImg from "../assets/images/fayo_cafe_realistic_hero_1796746912761.jpg";
+import fayoFullLockupImg from "../assets/images/fayo_cafe_full_lockup_1796740671831.jpg";
 
 interface MatchPlayer {
   name: string;
@@ -18,7 +21,7 @@ export default function OwnerDashboard() {
   const [users, setUsers] = useState<any[]>([]);
   const [matches, setMatches] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [activeSubTab, setActiveSubTab] = useState<'overview' | 'promotions' | 'predictions' | 'users' | 'brand_assets'>('predictions');
+  const [activeSubTab, setActiveSubTab] = useState<'overview' | 'promotions' | 'predictions' | 'users' | 'brand_assets' | 'qr_standee'>('predictions');
   const [isAssetModalOpen, setIsAssetModalOpen] = useState(false);
   
   // Predictions sub-view: "matches" | "customer_predictions" | "verify_claim"
@@ -50,7 +53,7 @@ export default function OwnerDashboard() {
   const [awayTeam, setAwayTeam] = useState("");
   const [competition, setCompetition] = useState("Premier Matchday");
   const [kickoffDateTime, setKickoffDateTime] = useState("");
-  const [prizeDesc, setPrizeDesc] = useState("1 Year of Free Hattrick Cafe Single-Origin Coffee & Match Ball");
+  const [prizeDesc, setPrizeDesc] = useState("1 Year of Free Fayo Cafe Single-Origin Coffee & Match Ball");
   const [playersList, setPlayersList] = useState<MatchPlayer[]>([
     { name: "", team: "home" },
     { name: "", team: "away" }
@@ -563,7 +566,7 @@ export default function OwnerDashboard() {
     <div className="flex flex-col gap-6">
       
       {/* Dashboard Header */}
-      <div className="bg-[#1a3e29] p-6 rounded-2xl border border-[#295a3d] flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="bg-[#1a3e29] p-6 rounded-2xl border border-[#295a3d] flex flex-col md:flex-row md:items-center justify-between gap-4 no-print">
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[10px] font-mono font-bold uppercase">
@@ -572,7 +575,7 @@ export default function OwnerDashboard() {
             <span className="text-xs font-mono text-stone-300">Staff Operations</span>
           </div>
           <h2 className="text-2xl font-bold font-serif-display text-white tracking-tight">
-            Hattrick Cafe & Matchday Management
+            Fayo Cafe & Matchday Management
           </h2>
           <p className="text-xs text-stone-300 mt-0.5">
             Manage Premier League prediction matches, customer entries, prize vouchers, and results settlement.
@@ -618,6 +621,19 @@ export default function OwnerDashboard() {
           >
             <Sparkles size={14} />
             <span>Brand & Logo Assets</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveSubTab('qr_standee')}
+            className={`px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 cursor-pointer ${
+              activeSubTab === 'qr_standee'
+                ? 'bg-amber-400 text-stone-950 shadow-md font-black'
+                : 'bg-[#122b1c] text-amber-300 border border-amber-500/40'
+            }`}
+          >
+            <QrCode size={14} />
+            <span>QR Code & Standee</span>
           </button>
         </div>
       </div>
@@ -1743,7 +1759,7 @@ export default function OwnerDashboard() {
                 <span className="text-xs font-mono text-stone-300">Brand Identity Suite</span>
               </div>
               <h3 className="text-xl font-bold font-serif-display text-white">
-                Hattrick Cafe • Official Brand & Graphic Assets
+                Fayo Cafe • Official Brand & Graphic Assets
               </h3>
               <p className="text-xs text-stone-300 mt-0.5 max-w-xl leading-relaxed">
                 High-resolution logos, transparent PNG cutouts, 16:9 cinematic banners, and vector SVGs for merchandise, signage, and social media.
@@ -1768,29 +1784,30 @@ export default function OwnerDashboard() {
               <div>
                 <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-black border border-cyan-500/30 mb-3 flex items-center justify-center">
                   <img
-                    src="/assets/aistudio/image_74f28168.png"
-                    alt="Realistic Hero Banner"
+                    src={fayoHeroBannerImg}
+                    alt="Fayo Cafe Realistic Hero Banner"
+                    referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-white text-sm">Realistic Hero Banner</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-800">
-                    1376×768 PNG
+                    1376×768 JPG
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Cinematic night stadium artwork featuring the realistic human soccer player kicking the coffee-ball, DSTV + COFFEE headline, and Amharic script.
+                  Photorealistic night stadium artwork featuring Bukayo Saka and Erling Haaland in matchday action with the DSTV + COFFEE headline and Fayo Cafe / ፋዮ ካፌ branding.
                 </p>
               </div>
 
               <a
-                href="/assets/aistudio/image_74f28168.png"
-                download="hattrick-coffee-dstv-hero-banner.png"
+                href={fayoHeroBannerImg}
+                download="fayo-cafe-dstv-hero-banner.jpg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Download size={14} />
-                <span>Download Banner PNG</span>
+                <span>Download Banner</span>
               </a>
             </div>
 
@@ -1800,7 +1817,8 @@ export default function OwnerDashboard() {
                 <div className="w-full aspect-square max-h-48 rounded-xl overflow-hidden bg-black/40 border border-amber-500/30 mb-3 flex items-center justify-center p-3">
                   <img
                     src="/assets/aistudio/hattrick_emblem_cropped.png"
-                    alt="Transparent Emblem"
+                    alt="Fayo Cafe Transparent Emblem"
+                    referrerPolicy="no-referrer"
                     className="max-h-full w-auto object-contain filter drop-shadow-md"
                   />
                 </div>
@@ -1817,7 +1835,7 @@ export default function OwnerDashboard() {
 
               <a
                 href="/assets/aistudio/hattrick_emblem_cropped.png"
-                download="hattrick-coffee-emblem-transparent.png"
+                download="fayo-cafe-emblem-transparent.png"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Download size={14} />
@@ -1831,7 +1849,8 @@ export default function OwnerDashboard() {
                 <div className="w-full aspect-square max-h-48 rounded-xl overflow-hidden bg-stone-100 border border-stone-300 mb-3 flex items-center justify-center p-3">
                   <img
                     src="/assets/aistudio/logo_714966a9.jpg"
-                    alt="Master JPG Emblem"
+                    alt="Fayo Cafe Master JPG Emblem"
+                    referrerPolicy="no-referrer"
                     className="max-h-full w-auto object-contain"
                   />
                 </div>
@@ -1848,7 +1867,7 @@ export default function OwnerDashboard() {
 
               <a
                 href="/assets/aistudio/logo_714966a9.jpg"
-                download="hattrick-coffee-emblem-original.jpg"
+                download="fayo-cafe-emblem-original.jpg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
@@ -1861,15 +1880,16 @@ export default function OwnerDashboard() {
               <div>
                 <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#faf7f2] border border-stone-300 mb-3 flex items-center justify-center p-3">
                   <img
-                    src="/assets/aistudio/image_6c7db08c.png"
-                    alt="Horizontal Logo Lockup"
+                    src={fayoFullLockupImg}
+                    alt="Fayo Cafe Horizontal Logo Lockup"
+                    referrerPolicy="no-referrer"
                     className="max-h-full w-auto object-contain"
                   />
                 </div>
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-white text-sm">Horizontal Lockup</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-800 text-stone-300 border border-stone-700">
-                    Original PNG
+                    High-Res JPG
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
@@ -1878,8 +1898,8 @@ export default function OwnerDashboard() {
               </div>
 
               <a
-                href="/assets/aistudio/image_6c7db08c.png"
-                download="hattrick-coffee-full-lockup.png"
+                href={fayoFullLockupImg}
+                download="fayo-cafe-full-lockup.jpg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
@@ -1893,7 +1913,8 @@ export default function OwnerDashboard() {
                 <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#faf7f2] border border-stone-300 mb-3 flex items-center justify-center p-3">
                   <img
                     src="/hattrick-coffee-logo.svg"
-                    alt="Light Vector SVG"
+                    alt="Fayo Cafe Light Vector SVG"
+                    referrerPolicy="no-referrer"
                     className="max-h-full w-full object-contain"
                   />
                 </div>
@@ -1910,7 +1931,7 @@ export default function OwnerDashboard() {
 
               <a
                 href="/hattrick-coffee-logo.svg"
-                download="hattrick-coffee-logo.svg"
+                download="fayo-cafe-logo.svg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
@@ -1924,7 +1945,8 @@ export default function OwnerDashboard() {
                 <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#0c0a09] border border-amber-500/30 mb-3 flex items-center justify-center p-3">
                   <img
                     src="/hattrick-coffee-logo-dark.svg"
-                    alt="Dark Vector SVG"
+                    alt="Fayo Cafe Dark Vector SVG"
+                    referrerPolicy="no-referrer"
                     className="max-h-full w-full object-contain"
                   />
                 </div>
@@ -1941,7 +1963,7 @@ export default function OwnerDashboard() {
 
               <a
                 href="/hattrick-coffee-logo-dark.svg"
-                download="hattrick-coffee-logo-dark.svg"
+                download="fayo-cafe-logo-dark.svg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
@@ -1950,6 +1972,32 @@ export default function OwnerDashboard() {
             </div>
 
           </div>
+        </div>
+      )}
+
+      {/* ======================================================== */}
+      {/* SECTION: QR CODE & COUNTER STANDEE TOOLS (ADMIN ONLY)    */}
+      {/* ======================================================== */}
+      {activeSubTab === 'qr_standee' && (
+        <div className="flex flex-col gap-4">
+          <div className="bg-[#1a3e29] p-6 rounded-2xl border border-[#295a3d] flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+            <div>
+              <div className="flex items-center gap-2 mb-1">
+                <span className="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 text-[10px] font-mono font-bold uppercase">
+                  ADMIN QR & PRINT TOOLS
+                </span>
+                <span className="text-xs font-mono text-stone-300">Counter & Table Standee</span>
+              </div>
+              <h3 className="text-xl font-bold font-serif-display text-white">
+                Prediction Slip QR Code & Print Manager
+              </h3>
+              <p className="text-xs text-stone-300 mt-0.5 max-w-xl leading-relaxed">
+                Copy the direct prediction slip URL, toggle the center logo emblem, download a high-resolution PNG, or print counter standees for Fayo Cafe tables.
+              </p>
+            </div>
+          </div>
+
+          <PredictionQRCodePage mode="admin" />
         </div>
       )}
 

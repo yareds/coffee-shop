@@ -1,4 +1,5 @@
 import React from "react";
+import fayoSiniCupImg from "../assets/images/fayo_cafe_sini_cup_1796740670597.jpg";
 
 interface SiniToGoCupProps {
   size?: "sm" | "md" | "lg" | "banner";
@@ -41,8 +42,8 @@ export default function SiniToGoCup({
         {/* Master Realistic Photo: Sini To-Go Cup in Cafe Setting */}
         <div className="relative w-full h-full rounded-2xl overflow-hidden">
           <img
-            src="/assets/aistudio/image_53abfb06.png"
-            alt="Ethiopian Sini Coffee Cup - BUNA TO-GO on Cafe Counter"
+            src={fayoSiniCupImg}
+            alt="Ethiopian Sini Coffee Cup - Fayo Cafe on Cafe Counter"
             referrerPolicy="no-referrer"
             className="w-full h-full object-cover rounded-2xl filter brightness-105 contrast-105 drop-shadow-xl"
           />
@@ -136,11 +137,11 @@ export default function SiniToGoCup({
             </g>
           </svg>
 
-          {/* Floating "ሃትሪክ ቡና • SINI TO-GO" Micro Badge */}
+          {/* Floating "ፋዮ ካፌ • SINI TO-GO" Micro Badge */}
           {displayBadge && (
             <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-black/90 backdrop-blur-md border border-[#42bd6c]/80 text-[10px] sm:text-xs font-mono font-black text-amber-300 tracking-wider shadow-xl pointer-events-none flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-[#42bd6c] animate-ping" />
-              <span className="text-white font-bold">ሃትሪክ ቡና</span>
+              <span className="text-white font-bold">ፋዮ ካፌ</span>
               <span className="text-amber-400">•</span>
               <span>SINI TO-GO</span>
             </div>

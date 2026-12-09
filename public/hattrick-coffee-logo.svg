@@ -55,7 +55,7 @@
   <!-- ======================================================== -->
   <g id="typography-group">
     
-    <!-- ROW 1: "HATTRICK CAFE" (Clean Bold Sans-Serif Uppercase) -->
+    <!-- ROW 1: "FAYO CAFE" (Clean Bold Sans-Serif Uppercase) -->
     <text x="355" 
           y="200" 
           font-family="'Plus Jakarta Sans', 'Montserrat', 'Inter', -apple-system, sans-serif" 
@@ -63,10 +63,10 @@
           font-weight="900" 
           letter-spacing="0.05em" 
           fill="#2C170E">
-      HATTRICK CAFE
+      FAYO CAFE
     </text>
 
-    <!-- ROW 2: AMHARIC SCRIPT "ሃትሪክ ቡና" -->
+    <!-- ROW 2: AMHARIC SCRIPT "ፋዮ ካፌ" -->
     <text x="355" 
           y="272" 
           font-family="'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif" 
@@ -74,11 +74,11 @@
           font-weight="900" 
           letter-spacing="0.06em" 
           fill="#2C170E">
-      ሃትሪክ ቡና
+      ፋዮ ካፌ
     </text>
 
     <!-- ROW 2 (ADJACENT): "HAWASSA, ETHIOPIA" -->
-    <text x="690" 
+    <text x="610" 
           y="266" 
           font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" 
           font-size="21" 

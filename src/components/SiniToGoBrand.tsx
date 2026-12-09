@@ -28,7 +28,7 @@ export default function SiniToGoBrand({ className = "" }: SiniToGoBrandProps) {
             <span>BUNA TO-GO</span>
           </h2>
           <span className="text-xs sm:text-sm font-black font-serif px-2.5 py-0.5 rounded-lg bg-[#122b1c]/90 border border-amber-500/60 text-amber-300 shadow-sm">
-            ሃትሪክ ቡና
+            ፋዮ ካፌ
           </span>
         </div>
 

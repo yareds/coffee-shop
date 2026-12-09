@@ -64,7 +64,8 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
       {!imageError ? (
         <img
           src="/assets/aistudio/hattrick_emblem_cropped.png"
-          alt="Hattrick Cafe Soccer Ball Emblem"
+          alt="Fayo Cafe Soccer Ball Emblem"
+          referrerPolicy="no-referrer"
           onError={() => setImageError(true)}
           className="w-full h-full object-contain filter drop-shadow-[0_4px_14px_rgba(0,0,0,0.5)]"
         />
@@ -72,7 +73,8 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
         /* Fallback asset */
         <img
           src="/assets/aistudio/logo_714966a9.jpg"
-          alt="Hattrick Cafe Soccer Ball Emblem"
+          alt="Fayo Cafe Soccer Ball Emblem"
+          referrerPolicy="no-referrer"
           className="w-full h-full object-contain rounded-full filter drop-shadow-[0_4px_14px_rgba(0,0,0,0.5)]"
         />
       )}
@@ -102,14 +104,14 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
 
         {/* Row 1: English Title */}
         <h1 className={`font-black font-sans uppercase mt-3 transition-colors group-hover:text-amber-400 leading-tight ${titleSizeClass} ${textColorTitle}`}>
-          HATTRICK CAFE
+          FAYO CAFE
         </h1>
 
         {/* Row 2: Amharic + Location */}
         <div className="flex items-center justify-center gap-2.5 sm:gap-4 mt-1">
           {showAmharic && (
             <span className={`font-black font-serif tracking-normal leading-none ${amharicSizeClass} ${textColorAmharic}`}>
-              ሃትሪክ ቡና
+              ፋዮ ካፌ
             </span>
           )}
 
@@ -124,8 +126,8 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   }
 
   // Horizontal Format Lockup matching the reference:
-  // [ EMBLEM ]  HATTRICK CAFE
-  //             ሃትሪክ ቡና  HAWASSA, ETHIOPIA
+  // [ EMBLEM ]  FAYO CAFE
+  //             ፋዮ ካፌ  HAWASSA, ETHIOPIA
   return (
     <div
       onClick={onClick}
@@ -136,14 +138,14 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
       <div className="flex flex-col justify-center min-w-0">
         {/* ROW 1: English Title */}
         <h1 className={`font-black font-sans uppercase transition-colors group-hover:text-amber-400 leading-tight truncate ${titleSizeClass} ${textColorTitle}`}>
-          HATTRICK CAFE
+          FAYO CAFE
         </h1>
 
         {/* ROW 2: Amharic Script + Hawassa Location Side by Side */}
         <div className="flex items-center gap-1.5 sm:gap-3 mt-0.5 min-w-0">
           {showAmharic && (
             <span className={`font-black font-serif tracking-normal leading-none shrink-0 ${amharicSizeClass} ${textColorAmharic}`}>
-              ሃትሪክ ቡና
+              ፋዮ ካፌ
             </span>
           )}
 
