@@ -25,7 +25,7 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   const logoBadgeSizeClass = {
     xs: "h-9 w-[54px] rounded-lg",
     sm: "h-12 w-[72px] sm:h-14 sm:w-[84px] rounded-xl",
-    md: "h-14 w-[84px] sm:h-16 sm:w-[96px] md:h-[72px] md:w-[108px] lg:h-[78px] lg:w-[117px] rounded-xl sm:rounded-2xl",
+    md: "h-12 w-[72px] min-[400px]:h-14 min-[400px]:w-[84px] sm:h-16 sm:w-[96px] md:h-[72px] md:w-[108px] lg:h-[78px] lg:w-[117px] rounded-xl sm:rounded-2xl",
     lg: "h-24 w-[144px] sm:h-28 sm:w-[168px] md:h-32 md:w-[192px] rounded-2xl",
     xl: "h-32 w-[192px] sm:h-40 sm:w-[240px] rounded-3xl",
     hero: "h-40 w-[240px] sm:h-52 sm:w-[312px] rounded-3xl",
@@ -34,7 +34,7 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   const titleSizeClass = {
     xs: "text-sm tracking-tight",
     sm: "text-base sm:text-lg tracking-tight",
-    md: "text-lg sm:text-2xl md:text-[26px] lg:text-[30px] tracking-tight",
+    md: "text-base min-[400px]:text-lg sm:text-2xl md:text-[26px] lg:text-[30px] tracking-tight",
     lg: "text-2xl sm:text-3xl md:text-4xl tracking-tight",
     xl: "text-3xl sm:text-4xl lg:text-5xl tracking-tight",
     hero: "text-4xl sm:text-5xl lg:text-6xl tracking-tight",
@@ -43,7 +43,7 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   const locationSizeClass = {
     xs: "text-[7px] tracking-[0.14em]",
     sm: "text-[8px] sm:text-[10px] tracking-[0.16em]",
-    md: "text-[9px] sm:text-[11px] md:text-xs tracking-[0.16em] sm:tracking-[0.2em]",
+    md: "text-[8px] min-[400px]:text-[9px] sm:text-[11px] md:text-xs tracking-[0.14em] min-[400px]:tracking-[0.16em] sm:tracking-[0.2em]",
     lg: "text-[11px] sm:text-xs md:text-sm tracking-[0.2em]",
     xl: "text-xs sm:text-sm tracking-[0.22em]",
     hero: "text-sm sm:text-base tracking-[0.24em]",
@@ -52,7 +52,7 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   const gapClass = {
     xs: "gap-2",
     sm: "gap-2.5 sm:gap-3",
-    md: "gap-3 sm:gap-4",
+    md: "gap-2 min-[400px]:gap-3 sm:gap-4",
     lg: "gap-3.5 sm:gap-5",
     xl: "gap-4 sm:gap-6",
     hero: "gap-5 sm:gap-7",

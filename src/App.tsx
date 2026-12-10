@@ -430,93 +430,155 @@ export default function App() {
       
       {/* 1. TOP BRAND HEADER */}
       <header className="sticky top-0 z-50 bg-[#1a3e29]/95 backdrop-blur-xl border-b border-[#295a3d] px-3 sm:px-5 lg:px-6 py-2.5 sm:py-3 w-full shadow-[0_6px_24px_rgba(0,0,0,0.28)]">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 w-full">
-          
-          {/* Prominent Official Fayyo Café Brand Lockup */}
-          <div className="min-w-0 shrink-0 py-0.5">
-            <BunaLogo size="md" onClick={() => setActiveTab("prize")} />
-          </div>
+        <div className="max-w-7xl mx-auto w-full">
+          {/* Row 1: Brand Lockup + Primary Controls */}
+          <div className="flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
+            {/* Prominent Official Fayyo Café Brand Lockup */}
+            <div className="min-w-0 shrink-0 py-0.5">
+              <BunaLogo size="md" onClick={() => setActiveTab("prize")} />
+            </div>
 
-          {/* AUTHENTICATION CONTROLS & GOOGLE SIGN IN */}
-          <div className="flex items-center gap-1 sm:gap-2.5 shrink-0">
-            {/* Brand Logo & Vector Asset Modal Trigger - ONLY VISIBLE IN ADMIN ACCOUNT */}
-            {authUser.role === 'admin' && (
+            {/* RIGHT CONTROLS */}
+            <div className="flex items-center justify-end gap-1.5 sm:gap-2.5 min-w-0 shrink-0">
+              {/* Mobile "All Menus" trigger button right in header */}
               <button
                 type="button"
-                onClick={() => setIsLogoModalOpen(true)}
-                className="flex items-center gap-1.5 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-amber-500/50 text-amber-300 text-xs font-semibold transition-all shadow-sm cursor-pointer shrink-0"
-                title="Admin: View & Download Official Fayyo Café Brand Assets"
+                onClick={() => setIsMobileMenuOpen(true)}
+                className="md:hidden flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#224e38] hover:bg-[#295a3d] border border-[#295a3d] text-stone-100 text-xs font-medium transition-all shadow-sm cursor-pointer shrink-0"
+                aria-label="Open all menus"
               >
-                <Sparkles size={13} className="text-amber-400 animate-pulse" />
-                <span className="hidden sm:inline text-xs">Logo Asset</span>
+                <Menu size={14} className="text-[#42bd6c] shrink-0" />
+                <span className="text-[11px] font-semibold">Menus</span>
               </button>
-            )}
 
-            {/* Mobile "All Menus" trigger button right in header */}
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen(true)}
-              className="md:hidden flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-[#224e38] hover:bg-[#295a3d] border border-[#295a3d] text-stone-200 text-xs font-medium transition-all shadow-sm cursor-pointer shrink-0"
-              aria-label="Open all menus"
-            >
-              <Menu size={13} className="text-[#42bd6c]" />
-              <span className="text-[11px] font-semibold">Menus</span>
-            </button>
+              {/* DESKTOP / TABLET (md+) LOGGED-IN CONTROLS */}
+              {authUser.role === 'admin' && (
+                <div className="hidden md:flex items-center gap-2 min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => setIsLogoModalOpen(true)}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-amber-500/50 text-amber-300 text-xs font-semibold transition-all shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+                    title="Admin: View & Download Official Fayyo Café Brand Assets"
+                  >
+                    <Sparkles size={13} className="text-amber-400 animate-pulse shrink-0" />
+                    <span>Logo Asset</span>
+                  </button>
 
-            {authUser.role === 'admin' ? (
-              <div className="flex items-center gap-1 sm:gap-2">
-                <div className="px-2 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-amber-500/10 border border-amber-600/30 text-amber-400 text-xs font-medium flex items-center gap-1 sm:gap-2 shadow-sm max-w-[105px] sm:max-w-xs">
-                  <span className="text-xs sm:text-sm shrink-0">👑</span>
-                  <span className="hidden md:inline text-stone-400 font-normal">Admin:</span>
-                  <span className="text-white font-semibold font-mono text-[10px] sm:text-xs truncate">{authUser.name}</span>
+                  <div className="px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-600/30 text-amber-400 text-xs font-medium flex items-center gap-1.5 shadow-sm max-w-[155px] lg:max-w-[220px] min-w-0">
+                    <span className="text-sm shrink-0">👑</span>
+                    <span className="hidden lg:inline text-stone-400 font-normal shrink-0">Admin:</span>
+                    <span className="text-white font-semibold font-mono text-xs truncate">{authUser.name}</span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    title="Sign Out"
+                    className="px-3 py-1.5 rounded-full bg-[#224e38] hover:bg-red-500/20 border border-[#3a7a54] hover:border-red-400/50 text-stone-100 hover:text-red-200 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap shadow-sm"
+                  >
+                    <LogOut size={13} className="shrink-0" />
+                    <span>Sign Out</span>
+                  </button>
                 </div>
-                <button
-                  onClick={handleLogout}
-                  title="Sign Out"
-                  className="px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#224e38] hover:bg-[#295a3d] border border-[#295a3d] text-stone-300 hover:text-white text-xs font-medium transition-all flex items-center gap-1 cursor-pointer shrink-0"
-                >
-                  <LogOut size={12} />
-                  <span className="hidden sm:inline">Sign Out</span>
-                </button>
-              </div>
-            ) : authUser.role === 'user' ? (
-              <div className="flex items-center gap-1 sm:gap-2">
-                <div className="px-2 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-[#122b1c] border border-[#295a3d] text-stone-200 text-xs font-medium flex items-center gap-1 sm:gap-2 shadow-sm max-w-[105px] sm:max-w-xs">
-                  <div className="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#42bd6c] shrink-0" />
-                  <span className="text-white font-semibold font-mono text-[10px] sm:text-xs truncate">{authUser.name || authUser.email || "Explorer"}</span>
+              )}
+
+              {authUser.role === 'user' && (
+                <div className="hidden md:flex items-center gap-2 min-w-0">
+                  <div className="px-3.5 py-1.5 rounded-full bg-[#122b1c] border border-[#295a3d] text-stone-200 text-xs font-medium flex items-center gap-2 shadow-sm max-w-[180px] lg:max-w-[240px] min-w-0">
+                    <div className="w-2 h-2 rounded-full bg-[#42bd6c] shrink-0" />
+                    <span className="text-white font-semibold font-mono text-xs truncate">
+                      {authUser.name || authUser.email || "Explorer"}
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    title="Sign Out"
+                    className="px-3 py-1.5 rounded-full bg-[#224e38] hover:bg-red-500/20 border border-[#3a7a54] hover:border-red-400/50 text-stone-100 hover:text-red-200 text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap shadow-sm"
+                  >
+                    <LogOut size={13} className="shrink-0" />
+                    <span>Sign Out</span>
+                  </button>
                 </div>
+              )}
+
+              {/* GUEST SIGN IN BUTTON (All screen sizes) */}
+              {authUser.role === 'guest' && (
                 <button
-                  onClick={handleLogout}
-                  title="Sign Out"
-                  className="px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[#224e38] hover:bg-[#295a3d] border border-[#295a3d] text-stone-300 hover:text-white text-xs font-medium transition-all flex items-center gap-1 cursor-pointer shrink-0"
+                  id="header-google-signin"
+                  type="button"
+                  onClick={() => setIsLoginModalOpen(true)}
+                  className="px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white hover:bg-stone-100 text-stone-900 font-bold text-xs transition-all flex items-center gap-1.5 sm:gap-2 shadow-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer shrink-0 whitespace-nowrap"
                 >
-                  <LogOut size={12} />
-                  <span className="hidden sm:inline">Sign Out</span>
+                  <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24">
+                    <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
+                    <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
+                    <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
+                    <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
+                  </svg>
+                  <span className="hidden sm:inline">Sign in with Google</span>
+                  <span className="sm:hidden font-semibold text-[11px]">Sign In</span>
                 </button>
-              </div>
-            ) : (
-              <button
-                id="header-google-signin"
-                onClick={() => setIsLoginModalOpen(true)}
-                className="px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white hover:bg-stone-100 text-stone-900 font-bold text-xs transition-all flex items-center gap-1 sm:gap-2 shadow-md hover:scale-[1.02] active:scale-[0.98] cursor-pointer shrink-0"
-              >
-                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24">
-                  <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
-                  <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" />
-                  <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" />
-                  <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" />
-                </svg>
-                <span className="hidden sm:inline">Sign in with Google</span>
-                <span className="sm:hidden font-semibold text-[11px]">Sign In</span>
-              </button>
-            )}
+              )}
+            </div>
           </div>
 
+          {/* Row 2 (Mobile & Compact Screens < md): Dedicated Account & Sign Out Bar */}
+          {(authUser.role === 'admin' || authUser.role === 'user') && (
+            <div className="md:hidden flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#295a3d]/75 w-full min-w-0">
+              {/* Left: Truncated User or Admin Identity Badge */}
+              <div className="min-w-0 flex-1 flex items-center">
+                {authUser.role === 'admin' ? (
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-amber-500/10 border border-amber-600/35 text-amber-300 text-xs font-medium max-w-full min-w-0">
+                    <span className="text-xs shrink-0">👑</span>
+                    <span className="text-amber-300/90 text-[11px] font-semibold shrink-0">Admin</span>
+                    <span className="text-stone-500 shrink-0">•</span>
+                    <span className="text-white font-semibold font-mono text-[11px] truncate">
+                      {authUser.name}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#122b1c] border border-[#295a3d] text-stone-200 text-xs font-medium max-w-full min-w-0">
+                    <span className="w-2 h-2 rounded-full bg-[#42bd6c] shrink-0" />
+                    <span className="text-white font-semibold font-mono text-[11px] truncate">
+                      {authUser.name || authUser.email || "Explorer"}
+                    </span>
+                  </div>
+                )}
+              </div>
+
+              {/* Right: Admin Brand Asset Button (if Admin) + Always-Visible Sign Out Button */}
+              <div className="flex items-center gap-1.5 shrink-0">
+                {authUser.role === 'admin' && (
+                  <button
+                    type="button"
+                    onClick={() => setIsLogoModalOpen(true)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 hover:bg-black/80 border border-amber-500/50 text-amber-300 text-[11px] font-semibold transition-all shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
+                    title="Admin: View & Download Official Fayyo Café Brand Assets"
+                  >
+                    <Sparkles size={12} className="text-amber-400 shrink-0" />
+                    <span>Assets</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  title="Sign Out"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#224e38] hover:bg-red-500/20 active:bg-red-500/25 border border-[#3a7a54] hover:border-red-400/50 text-stone-100 hover:text-red-200 text-[11px] font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap shadow-sm"
+                >
+                  <LogOut size={12} className="shrink-0" />
+                  <span>Sign Out</span>
+                </button>
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
       {/* 2. MAIN NAVIGATION TAB BAR (Horizontal swipeable on mobile, full bar on md+) */}
-      <nav aria-label="Main Application Navigation" className="sticky top-[45px] sm:top-[57px] z-40 bg-[#122b1c]/95 border-b border-[#295a3d] backdrop-blur-xl py-2 px-1.5 sm:py-2.5 sm:px-4 relative w-full overflow-hidden">
+      <nav aria-label="Main Application Navigation" className="relative md:sticky md:top-[100px] lg:top-[106px] z-40 bg-[#122b1c]/95 border-b border-[#295a3d] backdrop-blur-xl py-2 px-1.5 sm:py-2.5 sm:px-4 w-full overflow-hidden">
         {/* Mobile scroll indicator fade gradients */}
         <div className="pointer-events-none absolute left-0 top-0 bottom-0 w-3 bg-gradient-to-r from-[#122b1c] to-transparent lg:hidden z-10" />
         <div className="pointer-events-none absolute right-0 top-0 bottom-0 w-6 bg-gradient-to-l from-[#122b1c] to-transparent lg:hidden z-10" />
@@ -669,6 +731,38 @@ export default function App() {
                   );
                 })}
               </div>
+
+              {/* Account & Sign Out Action in Mobile Drawer */}
+              {(authUser.role === 'admin' || authUser.role === 'user') && (
+                <div className="mt-3 pt-3 border-t border-[#295a3d] flex items-center justify-between gap-2 min-w-0">
+                  <div className="flex items-center gap-2 min-w-0">
+                    {authUser.role === 'admin' ? (
+                      <span className="text-sm shrink-0">👑</span>
+                    ) : (
+                      <span className="w-2 h-2 rounded-full bg-[#42bd6c] shrink-0" />
+                    )}
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white truncate">
+                        {authUser.name || authUser.email || "Explorer"}
+                      </p>
+                      <p className="text-[10px] text-stone-400 capitalize">
+                        {authUser.role === 'admin' ? "Administrator" : "Signed-in Member"}
+                      </p>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      handleLogout();
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#224e38] hover:bg-red-500/20 border border-[#3a7a54] hover:border-red-400/50 text-stone-100 hover:text-red-200 text-xs font-semibold transition-all cursor-pointer shrink-0 whitespace-nowrap"
+                  >
+                    <LogOut size={13} className="shrink-0" />
+                    <span>Sign Out</span>
+                  </button>
+                </div>
+              )}
 
               {/* Sheet Footer */}
               <div className="mt-3 pt-3 border-t border-[#295a3d] flex items-center justify-between text-[11px] text-stone-400">
