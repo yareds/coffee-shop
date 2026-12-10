@@ -9,12 +9,12 @@
     </linearGradient>
 
     <clipPath id="fayyoBadgeClipLight">
-      <rect x="35" y="90" width="390" height="260" rx="30" ry="30" />
+      <rect x="20" y="75" width="435" height="290" rx="28" ry="28" />
     </clipPath>
 
     <!-- Subtle Drop Shadow for Luxury Depth -->
     <filter id="markShadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="2" dy="6" stdDeviation="8" flood-color="#122b1c" flood-opacity="0.22" />
+      <feDropShadow dx="2" dy="6" stdDeviation="8" flood-color="#122b1c" flood-opacity="0.16" />
     </filter>
   </defs>
 
@@ -22,9 +22,7 @@
   <!-- 1. LEFT EMBLEM: FAYYO CAFÉ OFFICIAL LOGO (EXACT 3:2)     -->
   <!-- ======================================================== -->
   <g id="emblem-group" filter="url(#markShadow)">
-    <rect x="35" y="90" width="390" height="260" rx="30" ry="30" fill="#faf7f2" />
-    <image href="/assets/aistudio/fayyo_logo_light.jpg" x="35" y="90" width="390" height="260" preserveAspectRatio="xMidYMid meet" clip-path="url(#fayyoBadgeClipLight)" />
-    <rect x="35" y="90" width="390" height="260" rx="30" ry="30" fill="none" stroke="url(#goldRim)" stroke-width="5" />
+    <image href="/assets/aistudio/fayyo_logo_light.jpg" x="20" y="75" width="435" height="290" preserveAspectRatio="xMidYMid meet" clip-path="url(#fayyoBadgeClipLight)" />
   </g>
 
   <!-- ======================================================== -->
