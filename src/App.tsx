@@ -429,12 +429,12 @@ export default function App() {
     <div className="min-h-screen w-full max-w-full overflow-x-hidden bg-[#122b1c] text-white font-sans selection:bg-[#2d824d] selection:text-white">
       
       {/* 1. TOP BRAND HEADER */}
-      <header className="sticky top-0 z-50 bg-[#1a3e29]/95 backdrop-blur-xl border-b border-[#295a3d] px-2.5 sm:px-4 py-2 sm:py-3 w-full">
-        <div className="max-w-7xl mx-auto flex items-center justify-between gap-1.5 sm:gap-4 w-full">
+      <header className="sticky top-0 z-50 bg-[#1a3e29]/95 backdrop-blur-xl border-b border-[#295a3d] px-3 sm:px-5 lg:px-6 py-2.5 sm:py-3 w-full shadow-[0_6px_24px_rgba(0,0,0,0.28)]">
+        <div className="max-w-7xl mx-auto flex items-center justify-between gap-2 sm:gap-4 w-full">
           
-          {/* Logo & Heritage Slogan with responsive overflow containment */}
-          <div className="min-w-0 flex-1 sm:flex-initial overflow-hidden pr-1">
-            <BunaLogo onClick={() => setActiveTab("prize")} />
+          {/* Prominent Official Fayyo Café Brand Lockup */}
+          <div className="min-w-0 shrink-0 py-0.5">
+            <BunaLogo size="md" onClick={() => setActiveTab("prize")} />
           </div>
 
           {/* AUTHENTICATION CONTROLS & GOOGLE SIGN IN */}
@@ -445,7 +445,7 @@ export default function App() {
                 type="button"
                 onClick={() => setIsLogoModalOpen(true)}
                 className="flex items-center gap-1.5 px-2 py-1.5 sm:px-3 sm:py-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-amber-500/50 text-amber-300 text-xs font-semibold transition-all shadow-sm cursor-pointer shrink-0"
-                title="Admin: View & Download Official Fayo Cafe Brand Assets"
+                title="Admin: View & Download Official Fayyo Café Brand Assets"
               >
                 <Sparkles size={13} className="text-amber-400 animate-pulse" />
                 <span className="hidden sm:inline text-xs">Logo Asset</span>
@@ -587,19 +587,18 @@ export default function App() {
               <div className="w-12 h-1.5 bg-[#295a3d] rounded-full mx-auto mb-3 sm:hidden" />
 
               {/* Sheet Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#295a3d] mb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-[#1a3e29] border border-[#295a3d] flex items-center justify-center text-[#42bd6c]">
-                    <Compass size={18} />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-white leading-tight">All Experience Menus</h3>
-                    <p className="text-[11px] text-stone-400">All {availableMenuItems.length} sections are available</p>
-                  </div>
-                </div>
+              <div className="flex items-center justify-between pb-3.5 border-b border-[#295a3d] mb-3">
+                <BunaLogo
+                  size="sm"
+                  showTagline={true}
+                  onClick={() => {
+                    handleTabClick("prize");
+                    setIsMobileMenuOpen(false);
+                  }}
+                />
                 <button
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="w-8 h-8 rounded-full bg-[#1a3e29] hover:bg-[#224e38] border border-[#295a3d] flex items-center justify-center text-stone-400 hover:text-white transition-colors cursor-pointer"
+                  className="w-9 h-9 rounded-full bg-[#1a3e29] hover:bg-[#224e38] border border-[#295a3d] flex items-center justify-center text-stone-300 hover:text-white transition-colors cursor-pointer shrink-0"
                   aria-label="Close menu sheet"
                 >
                   <X size={16} />
@@ -870,15 +869,22 @@ export default function App() {
       </main>
 
       {/* 6. IMMERSIVE CULTURAL & MATCH DAY FOOTER */}
-      <footer className="bg-[#0e2217] border-t border-[#295a3d] py-12 px-4 text-center mt-12 text-xs text-stone-300">
+      <footer className="bg-[#0e2217] border-t border-[#295a3d] py-14 px-4 text-center mt-12 text-xs text-stone-300">
         <div className="max-w-3xl mx-auto flex flex-col items-center gap-4">
-          <BunaLogo size="md" onClick={() => { handleTabClick("prize"); window.scrollTo({ top: 0, behavior: "smooth" }); }} />
+          <BunaLogo
+            size="lg"
+            variant="vertical"
+            onClick={() => {
+              handleTabClick("prize");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }}
+          />
           <p className="font-sans italic text-[#42bd6c] font-light tracking-wide mt-1">"Buna dabo naw" — Coffee is our bread.</p>
           <p className="max-w-md mx-auto leading-relaxed text-stone-300">
-            Fayo Cafe celebrates the ancient coffee heritage of Ethiopia alongside weekend matchday culture. Inspired by the highlands of Kaffa, Sidamo, and Yirgacheffe.
+            Fayyo Café celebrates the ancient coffee heritage of Ethiopia alongside weekend matchday culture. Inspired by the highlands of Kaffa, Sidamo, and Yirgacheffe.
           </p>
           <p className="text-[11px] text-stone-400 font-mono">
-            Fayo Cafe is not affiliated with the Premier League or any football club.
+            Fayyo Café is not affiliated with the Premier League or any football club.
           </p>
 
           {/* Quick Footer Links Including Labeled "QR Code" */}

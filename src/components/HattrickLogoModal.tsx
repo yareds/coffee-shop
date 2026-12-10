@@ -1,7 +1,8 @@
 import React, { useState } from "react";
 import { Download, Copy, Check, X, Sparkles, Layers, FileCode, Eye, Image as ImageIcon, Tv } from "lucide-react";
-import fayoHeroBannerImg from "../assets/images/fayo_cafe_realistic_hero_1796746912761.jpg";
-import fayoFullLockupImg from "../assets/images/fayo_cafe_full_lockup_1796740671831.jpg";
+import fayyoHeroBannerImg from "../assets/images/fayyo_hero_english_only_1796910594768.jpg";
+import fayyoLogoThemedImg from "../assets/images/fayyo_cafe_logo_themed_1796908475003.jpg";
+import fayyoLogoLightImg from "../assets/images/fayyo_cafe_logo_light_1796908475953.jpg";
 
 interface HattrickLogoModalProps {
   isOpen: boolean;
@@ -18,7 +19,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
   // Handle direct download of raw SVG vector
   const handleDownloadSvg = () => {
     const fileName = activeView === "vector_dark" ? "hattrick-coffee-logo-dark.svg" : "hattrick-coffee-logo.svg";
-    const downloadName = activeView === "vector_dark" ? "fayo-cafe-logo-dark.svg" : "fayo-cafe-logo.svg";
+    const downloadName = activeView === "vector_dark" ? "fayyo-cafe-logo-dark.svg" : "fayyo-cafe-logo.svg";
     const link = document.createElement("a");
     link.href = `/${fileName}`;
     link.download = downloadName;
@@ -40,15 +41,15 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
   // Handle PNG generation for vectors
   const handleDownloadPng = async () => {
     if (activeView === "hero_banner") {
-      handleDownloadAsset(fayoHeroBannerImg, "fayo-cafe-dstv-hero-banner.jpg");
+      handleDownloadAsset(fayyoHeroBannerImg, "fayyo-cafe-dstv-hero-banner.jpg");
       return;
     }
     if (activeView === "emblem") {
-      handleDownloadAsset("/assets/aistudio/hattrick_emblem_cropped.png", "fayo-cafe-emblem-transparent.png");
+      handleDownloadAsset(fayyoLogoThemedImg, "fayyo-cafe-logo-themed.jpg");
       return;
     }
     if (activeView === "full_lockup") {
-      handleDownloadAsset(fayoFullLockupImg, "fayo-cafe-full-lockup.jpg");
+      handleDownloadAsset(fayyoLogoLightImg, "fayyo-cafe-logo-light.jpg");
       return;
     }
 
@@ -80,7 +81,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
 
           const pngData = canvas.toDataURL("image/png");
           const dlLink = document.createElement("a");
-          dlLink.download = activeView === "vector_dark" ? "fayo-cafe-logo-dark-hires.png" : "fayo-cafe-logo-hires.png";
+          dlLink.download = activeView === "vector_dark" ? "fayyo-cafe-logo-dark-hires.png" : "fayyo-cafe-logo-hires.png";
           dlLink.href = pngData;
           document.body.appendChild(dlLink);
           dlLink.click();
@@ -120,7 +121,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
             <div>
               <h2 className="text-lg font-bold text-white tracking-wide flex items-center gap-2">
-                FAYO CAFE Brand Asset Suite
+                FAYYO CAFÉ Brand Asset Suite
                 <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
                   Official Assets
                 </span>
@@ -214,8 +215,8 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
             {activeView === "hero_banner" && (
               <div className="w-full flex flex-col items-center">
                 <img
-                  src={fayoHeroBannerImg}
-                  alt="Fayo Cafe Realistic Player Kicking Ball Hero Graphic"
+                  src={fayyoHeroBannerImg}
+                  alt="Fayyo Café Realistic Matchday Hero Graphic"
                   referrerPolicy="no-referrer"
                   className="w-full max-h-[460px] object-contain rounded-xl shadow-2xl border border-cyan-500/30"
                 />
@@ -229,44 +230,42 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
               <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
                 <div className="flex flex-col items-center">
                   <span className="text-[11px] font-mono text-stone-500 uppercase tracking-widest mb-2 font-bold">
-                    Official Master JPG
+                    Forest Green Theme Logo
                   </span>
                   <img
-                    src="/assets/aistudio/logo_714966a9.jpg"
-                    alt="Fayo Cafe Exact Emblem"
+                    src={fayyoLogoThemedImg}
+                    alt="Fayyo Café Forest Green Logo"
                     referrerPolicy="no-referrer"
-                    className="max-h-64 w-auto object-contain rounded-xl shadow-xl border border-stone-200 select-none"
+                    className="max-h-64 w-auto object-contain rounded-xl shadow-xl border border-[#295a3d] select-none"
                   />
                 </div>
                 <div className="flex flex-col items-center">
                   <span className="text-[11px] font-mono text-stone-500 uppercase tracking-widest mb-2 font-bold">
-                    Extracted Transparent PNG
+                    Original Reference Logo
                   </span>
-                  <div className="p-4 rounded-xl bg-black/5 border border-stone-300/40">
-                    <img
-                      src="/assets/aistudio/hattrick_emblem_cropped.png"
-                      alt="Fayo Cafe Transparent Emblem"
-                      referrerPolicy="no-referrer"
-                      className="max-h-56 w-auto object-contain filter drop-shadow-[0_8px_20px_rgba(0,0,0,0.3)] select-none"
-                    />
-                  </div>
+                  <img
+                    src="/assets/aistudio/image_248fde60.png"
+                    alt="Fayyo Café Original Reference Logo"
+                    referrerPolicy="no-referrer"
+                    className="max-h-64 w-auto object-contain rounded-xl shadow-xl border border-stone-300 select-none"
+                  />
                 </div>
               </div>
             )}
 
             {activeView === "full_lockup" && (
               <img
-                src={fayoFullLockupImg}
-                alt="Fayo Cafe Official Reference Logo"
+                src={fayyoLogoLightImg}
+                alt="Fayyo Café Light Theme Logo"
                 referrerPolicy="no-referrer"
-                className="max-h-72 w-auto object-contain filter drop-shadow-md select-none"
+                className="max-h-72 w-auto object-contain rounded-xl filter drop-shadow-md select-none"
               />
             )}
 
             {activeView === "vector_light" && (
               <img
                 src="/hattrick-coffee-logo.svg"
-                alt="Fayo Cafe Light Vector Logo"
+                alt="Fayyo Café Light Vector Logo"
                 referrerPolicy="no-referrer"
                 className="max-h-72 w-full object-contain filter drop-shadow-md select-none"
               />
@@ -275,7 +274,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
             {activeView === "vector_dark" && (
               <img
                 src="/hattrick-coffee-logo-dark.svg"
-                alt="Fayo Cafe Dark Vector Logo"
+                alt="Fayyo Café Dark Vector Logo"
                 referrerPolicy="no-referrer"
                 className="max-h-72 w-full object-contain filter drop-shadow-lg select-none"
               />
@@ -287,7 +286,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
             {activeView === "hero_banner" ? (
               <>
                 <button
-                  onClick={() => handleDownloadAsset(fayoHeroBannerImg, "fayo-cafe-dstv-hero-banner.jpg")}
+                  onClick={() => handleDownloadAsset(fayyoHeroBannerImg, "fayyo-cafe-dstv-hero-banner.jpg")}
                   className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-stone-950 font-black text-xs transition-colors shadow-lg shadow-cyan-500/25 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
@@ -295,11 +294,11 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
                 </button>
 
                 <button
-                  onClick={() => handleDownloadAsset("/assets/aistudio/hattrick_emblem_cropped.png", "fayo-cafe-emblem-transparent.png")}
+                  onClick={() => handleDownloadAsset(fayyoLogoThemedImg, "fayyo-cafe-logo-themed.jpg")}
                   className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-semibold text-xs transition-colors border border-stone-700 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download Transparent Ball Emblem</span>
+                  <span>Download Themed Logo</span>
                 </button>
 
                 <button
@@ -313,19 +312,19 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
             ) : activeView === "emblem" ? (
               <>
                 <button
-                  onClick={() => handleDownloadAsset("/assets/aistudio/logo_714966a9.jpg", "fayo-cafe-emblem-original.jpg")}
+                  onClick={() => handleDownloadAsset(fayyoLogoThemedImg, "fayyo-cafe-logo-themed.jpg")}
                   className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-bold text-xs transition-colors shadow-lg shadow-amber-500/20 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download Original JPG</span>
+                  <span>Download Forest Theme Logo</span>
                 </button>
 
                 <button
-                  onClick={() => handleDownloadAsset("/assets/aistudio/hattrick_emblem_cropped.png", "fayo-cafe-emblem-transparent.png")}
+                  onClick={() => handleDownloadAsset(fayyoLogoLightImg, "fayyo-cafe-logo-light.jpg")}
                   className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 font-semibold text-xs transition-colors border border-stone-700 cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
-                  <span>Download Transparent PNG</span>
+                  <span>Download Light Theme Logo</span>
                 </button>
 
                 <button
@@ -391,7 +390,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
                 <span className="text-amber-400">📍</span> Hawassa, Ethiopia
               </h4>
               <p className="text-stone-400 leading-relaxed">
-                Complete bilingual identity featuring <strong>FAYO CAFE</strong> and <strong>ፋዮ ካፌ</strong> with authentic Ethiopian typography.
+                Clean, unified brand identity featuring <strong>Fayyo Café</strong> with refined highland forest-green and metallic gold typography.
               </p>
             </div>
           </div>

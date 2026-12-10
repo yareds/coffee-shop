@@ -30,8 +30,8 @@ export default function SharePredictionModal({
     (prediction.leg3Correct ? 1 : 0)
   );
 
-  const currentUrl = typeof window !== "undefined" ? window.location.href : "https://fayo-cafe.web.app";
-  const shareUrl = typeof window !== "undefined" ? window.location.origin : "https://fayo-cafe.web.app";
+  const currentUrl = typeof window !== "undefined" ? window.location.href : "https://fayyo-cafe.web.app";
+  const shareUrl = typeof window !== "undefined" ? window.location.origin : "https://fayyo-cafe.web.app";
 
   // Friendly outcome label
   const outcomeText = 
@@ -40,25 +40,25 @@ export default function SharePredictionModal({
 
   // Formatted summary text for social platforms
   const shareTitle = isWinner 
-    ? `🏆 I won the Fayo Cafe 3-Leg Prediction Challenge!` 
+    ? `🏆 I won the Fayyo Café 3-Leg Prediction Challenge!` 
     : isSettled 
     ? `⚽ My Match Day Prediction Result for ${match.homeTeam} vs ${match.awayTeam}` 
     : `⚽ My 3-Leg Picks for ${match.homeTeam} vs ${match.awayTeam}!`;
 
   const shareBody = isWinner
-    ? `🏆 3/3 LEGS CORRECT! I predicted ${match.homeTeam} vs ${match.awayTeam} and won the Match Day Prize at Fayo Cafe (Hawassa)!
+    ? `🏆 3/3 LEGS CORRECT! I predicted ${match.homeTeam} vs ${match.awayTeam} and won the Match Day Prize at Fayyo Café (Hawassa)!
 🎯 Result: ${outcomeText}
 🔢 Scoreline: ${prediction.scoreline}
 ⭐ Goalscorer: ${prediction.playerName} (${prediction.playerGoals}g)
-☕ Play free at Fayo Cafe:`
+☕ Play free at Fayyo Café:`
     : isSettled
-    ? `⚽ Checked my Match Day picks for ${match.homeTeam} vs ${match.awayTeam} at Fayo Cafe:
+    ? `⚽ Checked my Match Day picks for ${match.homeTeam} vs ${match.awayTeam} at Fayyo Café:
 📊 Result: ${legsCorrect}/3 legs correct
 🎯 Pick: ${outcomeText}
 🔢 Scoreline: ${prediction.scoreline}
 ⭐ Player: ${prediction.playerName} (${prediction.playerGoals}g)
 ☕ Join next week's free prediction challenge:`
-    : `⚽ My official 3-leg picks for ${match.homeTeam} vs ${match.awayTeam} at Fayo Cafe:
+    : `⚽ My official 3-leg picks for ${match.homeTeam} vs ${match.awayTeam} at Fayyo Café:
 🎯 Outcome: ${outcomeText}
 🔢 Scoreline: ${prediction.scoreline}
 ⭐ Key Player: ${prediction.playerName} (${prediction.playerGoals}g)
@@ -112,7 +112,7 @@ Can you predict better? Play free for artisanal Ethiopian coffee & prizes:`;
   const encodedBodyOnly = encodeURIComponent(shareBody);
 
   const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedText}`;
-  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodedBodyOnly}&url=${encodedUrl}&hashtags=FayoCafe,BunaToGo,Hawassa,PremierLeague`;
+  const twitterUrl = `https://twitter.com/intent/tweet?text=${encodedBodyOnly}&url=${encodedUrl}&hashtags=FayyoCafe,BunaToGo,Hawassa,PremierLeague`;
   const telegramUrl = `https://t.me/share/url?url=${encodedUrl}&text=${encodedBodyOnly}`;
   const facebookUrl = `https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`;
 
@@ -138,7 +138,7 @@ Can you predict better? Play free for artisanal Ethiopian coffee & prizes:`;
                 )}
               </h3>
               <p className="text-[11px] text-stone-300 font-mono">
-                Fayo Cafe • Weekly Match Day Challenge
+                Fayyo Café • Weekly Match Day Challenge
               </p>
             </div>
           </div>
@@ -167,7 +167,7 @@ Can you predict better? Play free for artisanal Ethiopian coffee & prizes:`;
 
             <div className="flex items-center justify-between gap-2 border-b border-white/10 pb-2.5 mb-3">
               <div className="flex items-center gap-2">
-                <span className="text-amber-400 font-bold text-xs font-mono">☕ FAYO CAFE</span>
+                <span className="text-amber-400 font-bold text-xs font-mono">☕ FAYYO CAFÉ</span>
                 <span className="text-stone-500">•</span>
                 <span className="text-stone-300 text-xs font-mono">HAWASSA</span>
               </div>

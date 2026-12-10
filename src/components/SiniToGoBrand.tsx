@@ -23,18 +23,18 @@ export default function SiniToGoBrand({ className = "" }: SiniToGoBrandProps) {
 
       {/* Brand Name & Typography */}
       <div className="flex flex-col text-center sm:text-left min-w-0">
-        <div className="flex items-center justify-center sm:justify-start gap-2">
+        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
           <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black font-display tracking-tight text-white uppercase leading-tight drop-shadow-md">
             <span>BUNA TO-GO</span>
           </h2>
-          <span className="text-xs sm:text-sm font-black font-serif px-2.5 py-0.5 rounded-lg bg-[#122b1c]/90 border border-amber-500/60 text-amber-300 shadow-sm">
-            ፋዮ ካፌ
+          <span className="text-xs sm:text-sm font-black font-serif px-2.5 py-0.5 rounded-lg bg-[#122b1c]/90 border border-amber-500/60 text-amber-300 shadow-sm tracking-wide">
+            Fayyo Café
           </span>
         </div>
 
         <div className="flex items-center justify-center sm:justify-start gap-2 mt-1">
-          <span className="text-[#42bd6c] font-mono text-[11px] sm:text-xs font-bold px-2 py-0.5 rounded-full bg-[#42bd6c]/15 border border-[#42bd6c]/40">
-            የሲኒ ቡና To-Go
+          <span className="text-[#42bd6c] font-mono text-[11px] sm:text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#42bd6c]/15 border border-[#42bd6c]/40 uppercase tracking-wider">
+            Sini Cup To-Go
           </span>
         </div>
 

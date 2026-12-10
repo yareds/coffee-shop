@@ -435,7 +435,7 @@ export const INITIAL_STATE: AppState = {
       competition: "Premier Matchday Showcase",
       kickoffAt: "2026-10-24T16:30:00.000Z",
       status: "scheduled",
-      prizeDescription: "1 Year of Free Fayo Cafe Single-Origin Coffee & Official Leather Football",
+      prizeDescription: "1 Year of Free Fayyo Café Single-Origin Coffee & Official Leather Football",
       players: [
         { name: "Bukayo Saka", team: "home" },
         { name: "Martin Odegaard", team: "home" },
@@ -456,7 +456,7 @@ export const INITIAL_STATE: AppState = {
       competition: "Premier League Fixture",
       kickoffAt: "2026-10-25T14:00:00.000Z",
       status: "scheduled",
-      prizeDescription: "Fayo Cafe Hand-Roasted Coffee Selection & Handcrafted Sini Cup Set",
+      prizeDescription: "Fayyo Café Hand-Roasted Coffee Selection & Handcrafted Sini Cup Set",
       players: [
         { name: "Cole Palmer", team: "home" },
         { name: "Nicolas Jackson", team: "home" },
@@ -477,7 +477,7 @@ export const INITIAL_STATE: AppState = {
       competition: "Premier League Matchday 8",
       kickoffAt: "2026-10-17T16:30:00.000Z",
       status: "settled",
-      prizeDescription: "1 Year of Free Fayo Cafe Specialty Pour-Overs & VIP Ceremony Ticket",
+      prizeDescription: "1 Year of Free Fayyo Café Specialty Pour-Overs & VIP Ceremony Ticket",
       players: [
         { name: "Erling Haaland", team: "home" },
         { name: "Kevin De Bruyne", team: "home" },
@@ -1358,7 +1358,7 @@ export async function savePredictionMatch(matchData: {
 
   const prizeDescription = (typeof matchData.prizeDescription === "string" && matchData.prizeDescription.trim())
     ? matchData.prizeDescription.trim()
-    : "1 Year of Free Fayo Cafe Single-Origin Coffee & Official Leather Football";
+    : "1 Year of Free Fayyo Café Single-Origin Coffee & Official Leather Football";
 
   let warning: string | undefined;
   if (kickoffDate.getUTCDay() !== 6) {

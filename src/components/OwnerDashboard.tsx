@@ -8,8 +8,9 @@ import { motion, AnimatePresence } from "motion/react";
 import { MatchAuditEntry } from "../types";
 import HattrickLogoModal from "./HattrickLogoModal";
 import PredictionQRCodePage from "./PredictionQRCodePage";
-import fayoHeroBannerImg from "../assets/images/fayo_cafe_realistic_hero_1796746912761.jpg";
-import fayoFullLockupImg from "../assets/images/fayo_cafe_full_lockup_1796740671831.jpg";
+import fayyoHeroBannerImg from "../assets/images/fayyo_hero_english_only_1796910594768.jpg";
+import fayyoLogoThemedImg from "../assets/images/fayyo_cafe_logo_themed_1796908475003.jpg";
+import fayyoLogoLightImg from "../assets/images/fayyo_cafe_logo_light_1796908475953.jpg";
 
 interface MatchPlayer {
   name: string;
@@ -53,7 +54,7 @@ export default function OwnerDashboard() {
   const [awayTeam, setAwayTeam] = useState("");
   const [competition, setCompetition] = useState("Premier Matchday");
   const [kickoffDateTime, setKickoffDateTime] = useState("");
-  const [prizeDesc, setPrizeDesc] = useState("1 Year of Free Fayo Cafe Single-Origin Coffee & Match Ball");
+  const [prizeDesc, setPrizeDesc] = useState("1 Year of Free Fayyo Café Single-Origin Coffee & Match Ball");
   const [playersList, setPlayersList] = useState<MatchPlayer[]>([
     { name: "", team: "home" },
     { name: "", team: "away" }
@@ -575,7 +576,7 @@ export default function OwnerDashboard() {
             <span className="text-xs font-mono text-stone-300">Staff Operations</span>
           </div>
           <h2 className="text-2xl font-bold font-serif-display text-white tracking-tight">
-            Fayo Cafe & Matchday Management
+            Fayyo Café & Matchday Management
           </h2>
           <p className="text-xs text-stone-300 mt-0.5">
             Manage Premier League prediction matches, customer entries, prize vouchers, and results settlement.
@@ -1759,10 +1760,10 @@ export default function OwnerDashboard() {
                 <span className="text-xs font-mono text-stone-300">Brand Identity Suite</span>
               </div>
               <h3 className="text-xl font-bold font-serif-display text-white">
-                Fayo Cafe • Official Brand & Graphic Assets
+                Fayyo Café • Official Brand & Graphic Assets
               </h3>
               <p className="text-xs text-stone-300 mt-0.5 max-w-xl leading-relaxed">
-                High-resolution logos, transparent PNG cutouts, 16:9 cinematic banners, and vector SVGs for merchandise, signage, and social media.
+                High-resolution Fayyo Café logos adapted to the forest-green and gold identity, 16:9 matchday banners, and vector SVGs for merchandise, signage, and social media.
               </p>
             </div>
 
@@ -1784,8 +1785,8 @@ export default function OwnerDashboard() {
               <div>
                 <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-black border border-cyan-500/30 mb-3 flex items-center justify-center">
                   <img
-                    src={fayoHeroBannerImg}
-                    alt="Fayo Cafe Realistic Hero Banner"
+                    src={fayyoHeroBannerImg}
+                    alt="Fayyo Café Realistic Hero Banner"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -1797,13 +1798,13 @@ export default function OwnerDashboard() {
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Photorealistic night stadium artwork featuring Bukayo Saka and Erling Haaland in matchday action with the DSTV + COFFEE headline and Fayo Cafe / ፋዮ ካፌ branding.
+                  Photorealistic night stadium artwork featuring Bukayo Saka and Erling Haaland in matchday action with the DSTV + COFFEE headline and Fayyo Café branding.
                 </p>
               </div>
 
               <a
-                href={fayoHeroBannerImg}
-                download="fayo-cafe-dstv-hero-banner.jpg"
+                href={fayyoHeroBannerImg}
+                download="fayyo-cafe-dstv-hero-banner.jpg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Download size={14} />
@@ -1811,99 +1812,99 @@ export default function OwnerDashboard() {
               </a>
             </div>
 
-            {/* Card 2: Transparent Coffee-Ball Emblem */}
+            {/* Card 2: Forest Green Theme Logo */}
             <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
               <div>
-                <div className="w-full aspect-square max-h-48 rounded-xl overflow-hidden bg-black/40 border border-amber-500/30 mb-3 flex items-center justify-center p-3">
+                <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#123924] border border-amber-500/30 mb-3 flex items-center justify-center">
                   <img
-                    src="/assets/aistudio/hattrick_emblem_cropped.png"
-                    alt="Fayo Cafe Transparent Emblem"
+                    src={fayyoLogoThemedImg}
+                    alt="Fayyo Café Forest Green Theme Logo"
                     referrerPolicy="no-referrer"
-                    className="max-h-full w-auto object-contain filter drop-shadow-md"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Transparent Emblem</h4>
+                  <h4 className="font-bold text-white text-sm">Forest Green Theme Logo</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
-                    Transparent PNG
+                    Theme JPG
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Sub-pixel anti-aliased cutout of the coffee bean soccer ball with gold beveled rim, ready for embroidery and dark/light placement.
+                  Official Fayyo Coffee Shop emblem adapted to the highland forest-green, emerald leaf, and Ethiopian gold website theme.
                 </p>
               </div>
 
               <a
-                href="/assets/aistudio/hattrick_emblem_cropped.png"
-                download="fayo-cafe-emblem-transparent.png"
+                href={fayyoLogoThemedImg}
+                download="fayyo-cafe-logo-themed.jpg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Download size={14} />
-                <span>Download Transparent PNG</span>
+                <span>Download Theme Logo</span>
               </a>
             </div>
 
-            {/* Card 3: Official Master Emblem JPG */}
+            {/* Card 3: Original Reference Logo */}
             <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
               <div>
-                <div className="w-full aspect-square max-h-48 rounded-xl overflow-hidden bg-stone-100 border border-stone-300 mb-3 flex items-center justify-center p-3">
+                <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#1c0d04] border border-stone-600 mb-3 flex items-center justify-center">
                   <img
-                    src="/assets/aistudio/logo_714966a9.jpg"
-                    alt="Fayo Cafe Master JPG Emblem"
+                    src="/assets/aistudio/image_248fde60.png"
+                    alt="Fayyo Café Original Espresso Logo"
                     referrerPolicy="no-referrer"
-                    className="max-h-full w-auto object-contain"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Master Emblem JPG</h4>
+                  <h4 className="font-bold text-white text-sm">Original Reference Logo</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-800 text-stone-300 border border-stone-700">
-                    Original JPG
+                    Master PNG
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  The unedited master ball-and-coffee emblem asset with cream texture background and full-depth shading.
+                  The original rich roasted-espresso Fayyo Coffee Shop reference emblem with gold ring, steaming latte cup, leaves, and coffee beans.
                 </p>
               </div>
 
               <a
-                href="/assets/aistudio/logo_714966a9.jpg"
-                download="fayo-cafe-emblem-original.jpg"
+                href="/assets/aistudio/image_248fde60.png"
+                download="fayyo-cafe-logo-original.png"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
-                <span>Download Master JPG</span>
+                <span>Download Master PNG</span>
               </a>
             </div>
 
-            {/* Card 4: Horizontal Logo Lockup */}
+            {/* Card 4: Light Cream Theme Logo */}
             <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
               <div>
-                <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#faf7f2] border border-stone-300 mb-3 flex items-center justify-center p-3">
+                <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#faf7f2] border border-stone-300 mb-3 flex items-center justify-center">
                   <img
-                    src={fayoFullLockupImg}
-                    alt="Fayo Cafe Horizontal Logo Lockup"
+                    src={fayyoLogoLightImg}
+                    alt="Fayyo Café Light Cream Logo"
                     referrerPolicy="no-referrer"
-                    className="max-h-full w-auto object-contain"
+                    className="w-full h-full object-cover"
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Horizontal Lockup</h4>
+                  <h4 className="font-bold text-white text-sm">Light Print Logo</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-800 text-stone-300 border border-stone-700">
                     High-Res JPG
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Full corporate horizontal lockup with emblem, bold uppercase title, Amharic script, and Hawassa, Ethiopia location.
+                  Light warm-ivory variant with deep forest-green script and gold accents ideal for menus, cup sleeves, and printed flyers.
                 </p>
               </div>
 
               <a
-                href={fayoFullLockupImg}
-                download="fayo-cafe-full-lockup.jpg"
+                href={fayyoLogoLightImg}
+                download="fayyo-cafe-logo-light.jpg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
-                <span>Download Full Lockup</span>
+                <span>Download Light Logo</span>
               </a>
             </div>
 
@@ -1913,7 +1914,7 @@ export default function OwnerDashboard() {
                 <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#faf7f2] border border-stone-300 mb-3 flex items-center justify-center p-3">
                   <img
                     src="/hattrick-coffee-logo.svg"
-                    alt="Fayo Cafe Light Vector SVG"
+                    alt="Fayyo Café Light Vector SVG"
                     referrerPolicy="no-referrer"
                     className="max-h-full w-full object-contain"
                   />
@@ -1925,13 +1926,13 @@ export default function OwnerDashboard() {
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Infinite resolution math vector file for Adobe Illustrator, CorelDraw, Figma, billboard printing, and laser engraving.
+                  Infinite resolution horizontal bilingual lockup for Adobe Illustrator, CorelDraw, Figma, billboard printing, and signage.
                 </p>
               </div>
 
               <a
                 href="/hattrick-coffee-logo.svg"
-                download="fayo-cafe-logo.svg"
+                download="fayyo-cafe-logo.svg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
@@ -1945,7 +1946,7 @@ export default function OwnerDashboard() {
                 <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#0c0a09] border border-amber-500/30 mb-3 flex items-center justify-center p-3">
                   <img
                     src="/hattrick-coffee-logo-dark.svg"
-                    alt="Fayo Cafe Dark Vector SVG"
+                    alt="Fayyo Café Dark Vector SVG"
                     referrerPolicy="no-referrer"
                     className="max-h-full w-full object-contain"
                   />
@@ -1957,13 +1958,13 @@ export default function OwnerDashboard() {
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Dark mode vector with imperial gold gradients and cream typography optimized for dark screens and neon applications.
+                  Dark mode vector with imperial gold gradients and cream typography optimized for dark screens and digital displays.
                 </p>
               </div>
 
               <a
                 href="/hattrick-coffee-logo-dark.svg"
-                download="fayo-cafe-logo-dark.svg"
+                download="fayyo-cafe-logo-dark.svg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
@@ -1992,7 +1993,7 @@ export default function OwnerDashboard() {
                 Prediction Slip QR Code & Print Manager
               </h3>
               <p className="text-xs text-stone-300 mt-0.5 max-w-xl leading-relaxed">
-                Copy the direct prediction slip URL, toggle the center logo emblem, download a high-resolution PNG, or print counter standees for Fayo Cafe tables.
+                Copy the direct prediction slip URL, toggle the center logo emblem, download a high-resolution PNG, or print counter standees for Fayyo Café tables.
               </p>
             </div>
           </div>

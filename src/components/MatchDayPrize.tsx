@@ -1307,7 +1307,7 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
               <div className="flex items-center gap-2">
                 <Trophy size={18} className="text-amber-400" />
                 <h4 className="text-base font-bold text-white font-mono uppercase tracking-wider">
-                  Official Fayo Cafe Prize Vouchers
+                  Official Fayyo Café Prize Vouchers
                 </h4>
               </div>
 
@@ -1330,7 +1330,7 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                           <Award size={18} className={isClaimed ? "text-stone-400" : "text-amber-400"} />
                           <div>
                             <span className="text-[10px] font-mono text-amber-300 uppercase font-black tracking-widest block">
-                              FAYO CAFE × MATCHDAY WINNER
+                              FAYYO CAFÉ × MATCHDAY WINNER
                             </span>
                             <h5 className="text-sm font-bold text-white">
                               {m ? `${m.homeTeam} vs ${m.awayTeam}` : "Premier Matchday"}
@@ -1354,7 +1354,7 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                         <div>
                           <span className="text-[10px] font-mono text-stone-400 uppercase">Prize Entitlement</span>
                           <p className="text-white font-bold text-sm leading-snug">
-                            {m?.prizeDescription || "1 Year of Free Fayo Cafe Single-Origin Coffee"}
+                            {m?.prizeDescription || "1 Year of Free Fayyo Café Single-Origin Coffee"}
                           </p>
                         </div>
 
@@ -1408,7 +1408,7 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                         </div>
 
                         <p className="text-[10px] text-stone-400 leading-tight">
-                          Show this screen or quote your code to your Fayo Cafe barista at the counter to claim your reward.
+                          Show this screen or quote your code to your Fayyo Café barista at the counter to claim your reward.
                         </p>
                       </div>
 
@@ -1527,7 +1527,7 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                                     : "You won! Show this screen to the shop owner to collect your prize"}
                                 </span>
                                 <span className={`text-[11px] block ${pred.prizeCollected ? "text-stone-300" : "text-stone-900 font-medium"}`}>
-                                  {m?.prizeDescription || "Free Fayo Cafe Single-Origin Coffee"}
+                                  {m?.prizeDescription || "Free Fayyo Café Single-Origin Coffee"}
                                 </span>
                               </div>
                             </div>

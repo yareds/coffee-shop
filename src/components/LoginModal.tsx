@@ -229,7 +229,7 @@ export default function LoginModal({
             </div>
             <div>
               <h3 className="text-xl font-bold tracking-tight text-white leading-tight font-serif-display">
-                {authMode === "email_signup" ? "Create Account" : "Welcome to Fayo Cafe"}
+                {authMode === "email_signup" ? "Create Account" : "Welcome to Fayyo Café"}
               </h3>
               {/* Removed requested text */}
             </div>
@@ -454,7 +454,7 @@ export default function LoginModal({
                       onClick={() => setAuthMode("email_signup")}
                       className="text-[#42bd6c] hover:underline cursor-pointer"
                     >
-                      New to Fayo Cafe? Register for free
+                      New to Fayyo Café? Register for free
                     </button>
                   )}
 
@@ -470,7 +470,7 @@ export default function LoginModal({
             )}
 
             <p className="text-[10px] text-stone-400 text-center leading-relaxed mt-1">
-              Your personal Fayo Cafe account stores weekly predictions, grand prize claims, and coffee loyalty stamps.
+              Your personal Fayyo Café account stores weekly predictions, grand prize claims, and coffee loyalty stamps.
             </p>
           </div>
         </motion.div>

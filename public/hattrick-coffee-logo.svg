@@ -8,83 +8,48 @@
       <stop offset="100%" stop-color="#CBA965" />
     </linearGradient>
 
-    <linearGradient id="goldHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F7E6B8" />
-      <stop offset="100%" stop-color="#A48039" />
-    </linearGradient>
-
-    <!-- Rich Roasted Espresso Facet Gradients -->
-    <linearGradient id="espressoFacetDark" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#3A2115" />
-      <stop offset="50%" stop-color="#28150D" />
-      <stop offset="100%" stop-color="#190B05" />
-    </linearGradient>
-
-    <linearGradient id="espressoFacetMid" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#46291C" />
-      <stop offset="100%" stop-color="#2D180F" />
-    </linearGradient>
-
-    <!-- Cream Accent Facet Gradients -->
-    <linearGradient id="creamFacet" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFFDF9" />
-      <stop offset="60%" stop-color="#F2E6D4" />
-      <stop offset="100%" stop-color="#DCCBB2" />
-    </linearGradient>
-
-    <!-- Oval Bean Silhouette Clip Path -->
-    <clipPath id="ovalBeanClip">
-      <ellipse cx="210" cy="220" rx="98" ry="132" />
+    <clipPath id="fayyoBadgeClipLight">
+      <rect x="35" y="90" width="390" height="260" rx="30" ry="30" />
     </clipPath>
 
     <!-- Subtle Drop Shadow for Luxury Depth -->
     <filter id="markShadow" x="-15%" y="-15%" width="130%" height="130%">
-      <feDropShadow dx="2" dy="5" stdDeviation="6" flood-color="#000000" flood-opacity="0.35" />
+      <feDropShadow dx="2" dy="6" stdDeviation="8" flood-color="#122b1c" flood-opacity="0.22" />
     </filter>
   </defs>
 
   <!-- ======================================================== -->
-  <!-- 1. LEFT EMBLEM: SOCCER BALL + COFFEE BEAN EMBLEM         -->
+  <!-- 1. LEFT EMBLEM: FAYYO CAFÉ OFFICIAL LOGO (EXACT 3:2)     -->
   <!-- ======================================================== -->
   <g id="emblem-group" filter="url(#markShadow)">
-    <image href="/assets/aistudio/hattrick_emblem_cropped.png" x="85" y="95" width="250" height="250" preserveAspectRatio="xMidYMid meet" />
+    <rect x="35" y="90" width="390" height="260" rx="30" ry="30" fill="#faf7f2" />
+    <image href="/assets/aistudio/fayyo_logo_light.jpg" x="35" y="90" width="390" height="260" preserveAspectRatio="xMidYMid meet" clip-path="url(#fayyoBadgeClipLight)" />
+    <rect x="35" y="90" width="390" height="260" rx="30" ry="30" fill="none" stroke="url(#goldRim)" stroke-width="5" />
   </g>
 
   <!-- ======================================================== -->
-  <!-- 2. RIGHT TYPOGRAPHY LOCKUP (MATCHING REFERENCE FORMAT)   -->
+  <!-- 2. RIGHT TYPOGRAPHY LOCKUP (ENGLISH ONLY)                -->
   <!-- ======================================================== -->
   <g id="typography-group">
-    
-    <!-- ROW 1: "FAYO CAFE" (Clean Bold Sans-Serif Uppercase) -->
-    <text x="355" 
-          y="200" 
-          font-family="'Plus Jakarta Sans', 'Montserrat', 'Inter', -apple-system, sans-serif" 
-          font-size="52" 
-          font-weight="900" 
-          letter-spacing="0.05em" 
-          fill="#2C170E">
-      FAYO CAFE
+    <text x="468"
+          y="224"
+          font-family="'Playfair Display', Georgia, serif"
+          font-size="82"
+          font-weight="800"
+          letter-spacing="0.01em"
+          fill="#122b1c">
+      Fayyo Café
     </text>
 
-    <!-- ROW 2: AMHARIC SCRIPT "ፋዮ ካፌ" -->
-    <text x="355" 
-          y="272" 
-          font-family="'Noto Sans Ethiopic', 'Nyala', 'Abyssinica SIL', sans-serif" 
-          font-size="64" 
-          font-weight="900" 
-          letter-spacing="0.06em" 
-          fill="#2C170E">
-      ፋዮ ካፌ
-    </text>
+    <line x1="472" y1="252" x2="640" y2="252" stroke="url(#goldRim)" stroke-width="3" stroke-linecap="round" />
 
-    <!-- ROW 2 (ADJACENT): "HAWASSA, ETHIOPIA" -->
-    <text x="610" 
-          y="266" 
-          font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" 
-          font-size="21" 
-          font-weight="700" 
-          letter-spacing="0.14em" 
-          fill="#2C170E">
+    <text x="470"
+          y="292"
+          font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif"
+          font-size="25"
+          font-weight="800"
+          letter-spacing="0.22em"
+          fill="#2d824d">
       HAWASSA, ETHIOPIA
     </text>
   </g>

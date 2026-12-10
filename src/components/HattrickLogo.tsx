@@ -1,9 +1,10 @@
 import React, { useState } from "react";
+import fayyoLogoThemed from "../assets/images/fayyo_cafe_logo_themed_1796908475003.jpg";
+import fayyoLogoLight from "../assets/images/fayyo_cafe_logo_light_1796908475953.jpg";
 
 interface HattrickLogoProps {
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "hero";
   theme?: "dark" | "light" | "auto";
-  showAmharic?: boolean;
   showLocation?: boolean;
   className?: string;
   onClick?: () => void;
@@ -13,7 +14,6 @@ interface HattrickLogoProps {
 export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   size = "md",
   theme = "dark",
-  showAmharic = true,
   showLocation = true,
   className = "",
   onClick,
@@ -21,78 +21,84 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
 }) => {
   const [imageError, setImageError] = useState(false);
 
-  // Exact sizing mappings for the circular soccer ball & coffee bean emblem (1:1 aspect ratio)
-  const iconSizeClass = {
-    xs: "w-6 h-6",
-    sm: "w-8 h-8 sm:w-9 sm:h-9",
-    md: "w-10 h-10 sm:w-12 sm:h-12",
-    lg: "w-14 h-14 sm:w-20 sm:h-20",
-    xl: "w-20 h-20 sm:w-32 sm:h-32",
-    hero: "w-28 h-28 sm:w-48 sm:h-48"
+  // Exact 3:2 proportioned sizing so the official Fayyo Café emblem never distorts or crops
+  const logoBadgeSizeClass = {
+    xs: "h-9 w-[54px] rounded-lg",
+    sm: "h-12 w-[72px] sm:h-14 sm:w-[84px] rounded-xl",
+    md: "h-14 w-[84px] sm:h-16 sm:w-[96px] md:h-[72px] md:w-[108px] lg:h-[78px] lg:w-[117px] rounded-xl sm:rounded-2xl",
+    lg: "h-24 w-[144px] sm:h-28 sm:w-[168px] md:h-32 md:w-[192px] rounded-2xl",
+    xl: "h-32 w-[192px] sm:h-40 sm:w-[240px] rounded-3xl",
+    hero: "h-40 w-[240px] sm:h-52 sm:w-[312px] rounded-3xl",
   }[size];
 
   const titleSizeClass = {
-    xs: "text-[10px] tracking-[0.03em]",
-    sm: "text-xs sm:text-base tracking-[0.04em]",
-    md: "text-xs sm:text-lg lg:text-xl tracking-[0.03em] sm:tracking-[0.05em]",
-    lg: "text-sm sm:text-2xl lg:text-3xl tracking-[0.03em] sm:tracking-[0.05em]",
-    xl: "text-xl sm:text-4xl lg:text-5xl tracking-[0.04em] sm:tracking-[0.05em]",
-    hero: "text-2xl sm:text-5xl lg:text-6xl tracking-[0.04em] sm:tracking-[0.05em]"
-  }[size];
-
-  const amharicSizeClass = {
-    xs: "text-[10px] sm:text-sm font-extrabold",
-    sm: "text-xs sm:text-lg font-extrabold",
-    md: "text-xs sm:text-2xl lg:text-3xl font-black",
-    lg: "text-sm sm:text-3xl lg:text-4xl font-black",
-    xl: "text-2xl sm:text-5xl lg:text-6xl font-black",
-    hero: "text-3xl sm:text-6xl lg:text-7xl font-black"
+    xs: "text-sm tracking-tight",
+    sm: "text-base sm:text-lg tracking-tight",
+    md: "text-lg sm:text-2xl md:text-[26px] lg:text-[30px] tracking-tight",
+    lg: "text-2xl sm:text-3xl md:text-4xl tracking-tight",
+    xl: "text-3xl sm:text-4xl lg:text-5xl tracking-tight",
+    hero: "text-4xl sm:text-5xl lg:text-6xl tracking-tight",
   }[size];
 
   const locationSizeClass = {
-    xs: "text-[6px] tracking-[0.1em]",
-    sm: "text-[7px] sm:text-[9px] tracking-[0.12em]",
-    md: "text-[7px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.16em]",
-    lg: "text-[9px] sm:text-sm tracking-[0.14em] sm:tracking-[0.18em]",
-    xl: "text-xs sm:text-base tracking-[0.16em] sm:tracking-[0.2em]",
-    hero: "text-sm sm:text-lg tracking-[0.18em] sm:tracking-[0.22em]"
+    xs: "text-[7px] tracking-[0.14em]",
+    sm: "text-[8px] sm:text-[10px] tracking-[0.16em]",
+    md: "text-[9px] sm:text-[11px] md:text-xs tracking-[0.16em] sm:tracking-[0.2em]",
+    lg: "text-[11px] sm:text-xs md:text-sm tracking-[0.2em]",
+    xl: "text-xs sm:text-sm tracking-[0.22em]",
+    hero: "text-sm sm:text-base tracking-[0.24em]",
   }[size];
 
-  // Exact Soccer Ball & Coffee Bean Emblem Artwork from Hero Section
-  const BeanIcon = (
-    <div className={`relative ${iconSizeClass} shrink-0 select-none group-hover:scale-105 transition-transform duration-300 flex items-center justify-center`}>
-      {!imageError ? (
-        <img
-          src="/assets/aistudio/hattrick_emblem_cropped.png"
-          alt="Fayo Cafe Soccer Ball Emblem"
-          referrerPolicy="no-referrer"
-          onError={() => setImageError(true)}
-          className="w-full h-full object-contain filter drop-shadow-[0_4px_14px_rgba(0,0,0,0.5)]"
-        />
-      ) : (
-        /* Fallback asset */
-        <img
-          src="/assets/aistudio/logo_714966a9.jpg"
-          alt="Fayo Cafe Soccer Ball Emblem"
-          referrerPolicy="no-referrer"
-          className="w-full h-full object-contain rounded-full filter drop-shadow-[0_4px_14px_rgba(0,0,0,0.5)]"
-        />
-      )}
+  const gapClass = {
+    xs: "gap-2",
+    sm: "gap-2.5 sm:gap-3",
+    md: "gap-3 sm:gap-4",
+    lg: "gap-3.5 sm:gap-5",
+    xl: "gap-4 sm:gap-6",
+    hero: "gap-5 sm:gap-7",
+  }[size];
+
+  const primaryLogoSrc = theme === "light" ? fayyoLogoLight : fayyoLogoThemed;
+  const fallbackLogoSrc =
+    theme === "light"
+      ? "/assets/aistudio/fayyo_logo_light.jpg"
+      : "/assets/aistudio/fayyo_logo_themed.jpg";
+
+  const badgeFrameClass =
+    theme === "light"
+      ? "bg-[#faf7f2] border border-[#c9982e]/55 shadow-[0_6px_18px_rgba(18,43,28,0.16)]"
+      : "bg-[#123924] border border-[#E5BE57]/55 ring-1 ring-[#42bd6c]/25 shadow-[0_6px_22px_rgba(0,0,0,0.48)]";
+
+  // Official Fayyo Café Emblem preserved in exact 3:2 proportions with zero cropping
+  const LogoEmblem = (
+    <div
+      className={`relative aspect-[3/2] ${logoBadgeSizeClass} ${badgeFrameClass} overflow-hidden shrink-0 select-none transition-all duration-300 group-hover:scale-[1.03] group-hover:border-[#E5BE57]/85 group-hover:shadow-[0_8px_28px_rgba(229,190,87,0.22)] flex items-center justify-center`}
+    >
+      <img
+        src={!imageError ? primaryLogoSrc : fallbackLogoSrc}
+        alt="Fayyo Café Official Logo"
+        referrerPolicy="no-referrer"
+        onError={() => setImageError(true)}
+        className="w-full h-full object-contain"
+      />
     </div>
   );
 
   if (variant === "icon-only") {
     return (
-      <div onClick={onClick} className={`cursor-pointer inline-flex items-center justify-center ${className}`}>
-        {BeanIcon}
+      <div
+        onClick={onClick}
+        className={`group cursor-pointer inline-flex items-center justify-center ${className}`}
+      >
+        {LogoEmblem}
       </div>
     );
   }
 
-  // Text color mapping
-  const textColorTitle = theme === "light" ? "text-[#2C170E]" : "text-white";
-  const textColorAmharic = theme === "light" ? "text-[#2C170E]" : "text-[#E5BE57]";
-  const textColorLocation = theme === "light" ? "text-[#3D2214]" : "text-stone-300";
+  // Refined high-contrast brand typography colors
+  const textColorTitle = theme === "light" ? "text-[#122b1c]" : "text-[#FFFDF9]";
+  const textColorLocation = theme === "light" ? "text-[#2d824d]" : "text-[#E5BE57]";
+  const dividerColor = theme === "light" ? "bg-[#c9982e]/60" : "bg-[#E5BE57]/55";
 
   if (variant === "vertical") {
     return (
@@ -100,61 +106,53 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
         onClick={onClick}
         className={`flex flex-col items-center text-center group cursor-pointer select-none ${className}`}
       >
-        {BeanIcon}
+        {LogoEmblem}
 
-        {/* Row 1: English Title */}
-        <h1 className={`font-black font-sans uppercase mt-3 transition-colors group-hover:text-amber-400 leading-tight ${titleSizeClass} ${textColorTitle}`}>
-          FAYO CAFE
-        </h1>
+        <span
+          className={`font-serif font-extrabold mt-3.5 transition-colors group-hover:text-[#F7E6B8] leading-none ${titleSizeClass} ${textColorTitle}`}
+        >
+          Fayyo Café
+        </span>
 
-        {/* Row 2: Amharic + Location */}
-        <div className="flex items-center justify-center gap-2.5 sm:gap-4 mt-1">
-          {showAmharic && (
-            <span className={`font-black font-serif tracking-normal leading-none ${amharicSizeClass} ${textColorAmharic}`}>
-              ፋዮ ካፌ
-            </span>
-          )}
-
-          {showLocation && (
-            <span className={`font-bold font-sans uppercase leading-none ${locationSizeClass} ${textColorLocation}`}>
+        {showLocation && (
+          <div className="flex items-center justify-center gap-2.5 mt-2">
+            <span className={`h-px w-5 sm:w-7 ${dividerColor}`} aria-hidden="true" />
+            <span
+              className={`font-sans font-bold uppercase leading-none ${locationSizeClass} ${textColorLocation}`}
+            >
               HAWASSA, ETHIOPIA
             </span>
-          )}
-        </div>
+            <span className={`h-px w-5 sm:w-7 ${dividerColor}`} aria-hidden="true" />
+          </div>
+        )}
       </div>
     );
   }
 
-  // Horizontal Format Lockup matching the reference:
-  // [ EMBLEM ]  FAYO CAFE
-  //             ፋዮ ካፌ  HAWASSA, ETHIOPIA
+  // Horizontal Brand Lockup:
+  // [ FAYYO CAFÉ EMBLEM ]  Fayyo Café
+  //                        HAWASSA, ETHIOPIA
   return (
     <div
       onClick={onClick}
-      className={`flex items-center gap-2 sm:gap-3.5 group cursor-pointer select-none min-w-0 ${className}`}
+      className={`inline-flex items-center ${gapClass} group cursor-pointer select-none min-w-0 ${className}`}
     >
-      {BeanIcon}
+      {LogoEmblem}
 
       <div className="flex flex-col justify-center min-w-0">
-        {/* ROW 1: English Title */}
-        <h1 className={`font-black font-sans uppercase transition-colors group-hover:text-amber-400 leading-tight truncate ${titleSizeClass} ${textColorTitle}`}>
-          FAYO CAFE
-        </h1>
+        <span
+          className={`font-serif font-extrabold transition-colors group-hover:text-[#F7E6B8] leading-[1.08] whitespace-nowrap ${titleSizeClass} ${textColorTitle}`}
+        >
+          Fayyo Café
+        </span>
 
-        {/* ROW 2: Amharic Script + Hawassa Location Side by Side */}
-        <div className="flex items-center gap-1.5 sm:gap-3 mt-0.5 min-w-0">
-          {showAmharic && (
-            <span className={`font-black font-serif tracking-normal leading-none shrink-0 ${amharicSizeClass} ${textColorAmharic}`}>
-              ፋዮ ካፌ
-            </span>
-          )}
-
-          {showLocation && (
-            <span className={`hidden sm:inline font-bold font-sans uppercase leading-none truncate ${locationSizeClass} ${textColorLocation}`}>
-              HAWASSA, ETHIOPIA
-            </span>
-          )}
-        </div>
+        {showLocation && (
+          <span
+            className={`font-sans font-bold uppercase leading-none mt-1 sm:mt-1.5 whitespace-nowrap ${locationSizeClass} ${textColorLocation}`}
+          >
+            HAWASSA, ETHIOPIA
+          </span>
+        )}
       </div>
     </div>
   );
