@@ -87,33 +87,30 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
           if (ctx) {
             const logo = new Image();
             logo.crossOrigin = "anonymous";
-            logo.src = "/assets/aistudio/fayyo_logo_themed.jpg";
+            logo.src = "/assets/aistudio/Brown_Coffee_Shop_Logo__1__3f326527.png";
 
             await new Promise((resolve) => {
               logo.onload = () => {
-                const logoSize = qrSize * 0.23; // ~166px
-                const x = (qrSize - logoSize) / 2;
-                const y = (qrSize - logoSize) / 2;
+                // Tightly sample only the non-empty standalone artwork bounds (1200x1920 within 3000x3000)
+                // preserving exact original proportions with zero distortion and zero enclosing frame
+                const sx = 900;
+                const sy = 488;
+                const sw = 1200;
+                const sh = 1920;
 
-                // Circular white background backing with gold ring
+                const logoHeight = qrSize * 0.25; // ~180px
+                const logoWidth = logoHeight * (sw / sh); // ~112.5px exact 5:8 proportion
+                const x = (qrSize - logoWidth) / 2;
+                const y = (qrSize - logoHeight) / 2;
+                const pad = 10;
+
+                // Clean unbordered white quiet-zone matching QR background so code scans reliably
                 ctx.save();
-                ctx.beginPath();
-                ctx.arc(qrSize / 2, qrSize / 2, logoSize / 2 + 8, 0, Math.PI * 2);
                 ctx.fillStyle = "#ffffff";
-                ctx.fill();
-                ctx.lineWidth = 4;
-                ctx.strokeStyle = "#c89d7c"; // Warm Ethiopian coffee gold
-                ctx.stroke();
+                ctx.fillRect(x - pad, y - pad, logoWidth + pad * 2, logoHeight + pad * 2);
 
-                // Draw Fayyo Café logo emblem centered (cover-crop 3:2 image inside circle)
-                ctx.beginPath();
-                ctx.arc(qrSize / 2, qrSize / 2, logoSize / 2, 0, Math.PI * 2);
-                ctx.clip();
-                const aspect = logo.width / logo.height;
-                const drawHeight = logoSize;
-                const drawWidth = drawHeight * aspect;
-                const drawX = (qrSize - drawWidth) / 2;
-                ctx.drawImage(logo, drawX, y, drawWidth, drawHeight);
+                // Draw exact unmodified standalone Fayyo Café logo centered
+                ctx.drawImage(logo, sx, sy, sw, sh, x, y, logoWidth, logoHeight);
                 ctx.restore();
                 resolve(true);
               };
@@ -251,7 +248,7 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
         {/* Brand Header */}
         <div className="flex flex-col items-center justify-center relative z-10 mb-6">
           <div className="mb-4">
-            <BunaLogo size="lg" variant="vertical" onClick={onBack} />
+            <BunaLogo size="lg" theme="dark" variant="vertical" onClick={onBack} />
           </div>
 
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-300 text-xs font-mono font-bold uppercase tracking-wider mb-2">

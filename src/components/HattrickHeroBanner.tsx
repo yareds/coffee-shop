@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Tv, Sparkles, Download, Maximize2 } from "lucide-react";
-import fayyoHeroBannerImg from "../assets/images/fayyo_hero_english_only_1796910594768.jpg";
+import fayyoHeroBannerImg from "../assets/images/fayyo_hero_final_trio_1797003680755.jpg";
 
 interface HattrickHeroBannerProps {
   isAdmin?: boolean;

@@ -431,13 +431,13 @@ export default function App() {
       {/* UNIFIED STICKY TOP NAVIGATION BANNER (Header + Menu Tabs) */}
       <div className="sticky top-0 z-50 w-full shadow-[0_8px_28px_rgba(0,0,0,0.34)]">
       {/* 1. TOP BRAND HEADER */}
-      <header className="bg-[#1a3e29]/95 backdrop-blur-xl border-b border-[#295a3d] px-3 min-[400px]:px-3.5 sm:px-5 lg:px-6 py-2.5 sm:py-3 lg:py-3.5 w-full">
+      <header className="bg-[#1a3e29]/95 backdrop-blur-xl border-b border-[#295a3d] px-3 min-[400px]:px-3.5 sm:px-5 lg:px-6 py-2 sm:py-2.5 lg:py-3 w-full">
         <div className="max-w-7xl mx-auto w-full">
           {/* Row 1: Prominent Brand Lockup + Primary Controls */}
           <div className="flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
-            {/* Prominent Official Fayyo Café Brand Lockup */}
+            {/* Prominent Official Fayyo Café Standalone Logo & Lockup */}
             <div className="min-w-0 shrink-0 py-0.5">
-              <BunaLogo size="md" onClick={() => setActiveTab("prize")} />
+              <BunaLogo size="md" theme="dark" onClick={() => setActiveTab("prize")} />
             </div>
 
             {/* RIGHT CONTROLS */}
@@ -527,7 +527,7 @@ export default function App() {
 
           {/* Row 2 (< sm, Guest): Dedicated Mobile Sign-In Strip so Row 1 showcases the full-size Fayyo Café logo */}
           {authUser.role === 'guest' && (
-            <div className="sm:hidden flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-[#295a3d]/75 w-full min-w-0">
+            <div className="sm:hidden flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#295a3d]/75 w-full min-w-0">
               <span className="text-[11px] font-medium text-stone-300 truncate">
                 ☕ Specialty Coffee &amp; Matchday Lounge
               </span>
@@ -550,7 +550,7 @@ export default function App() {
 
           {/* Row 2 (Mobile & Compact Screens < md): Dedicated Account & Sign Out Bar */}
           {(authUser.role === 'admin' || authUser.role === 'user') && (
-            <div className="md:hidden flex items-center justify-between gap-2 mt-2.5 pt-2 border-t border-[#295a3d]/75 w-full min-w-0">
+            <div className="md:hidden flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#295a3d]/75 w-full min-w-0">
               {/* Left: Truncated User or Admin Identity Badge */}
               <div className="min-w-0 flex-1 flex items-center">
                 {authUser.role === 'admin' ? (
@@ -677,6 +677,7 @@ export default function App() {
               <div className="flex items-center justify-between pb-3.5 border-b border-[#295a3d] mb-3">
                 <BunaLogo
                   size="sm"
+                  theme="dark"
                   showTagline={true}
                   onClick={() => {
                     handleTabClick("prize");
@@ -992,18 +993,16 @@ export default function App() {
         <div className="max-w-3xl mx-auto flex flex-col items-center gap-4">
           <BunaLogo
             size="lg"
+            theme="dark"
             variant="vertical"
             onClick={() => {
               handleTabClick("prize");
               window.scrollTo({ top: 0, behavior: "smooth" });
             }}
           />
-          <p className="font-sans italic text-[#42bd6c] font-light tracking-wide mt-1">"Buna dabo naw" — Coffee is our bread.</p>
+          <p className="font-sans italic text-[#42bd6c] font-light tracking-wide mt-1">"First Buna, Then the Kickoff.</p>
           <p className="max-w-md mx-auto leading-relaxed text-stone-300">
             Fayyo Café celebrates the ancient coffee heritage of Ethiopia alongside weekend matchday culture. Inspired by the highlands of Kaffa, Sidamo, and Yirgacheffe.
-          </p>
-          <p className="text-[11px] text-stone-400 font-mono">
-            Fayyo Café is not affiliated with the Premier League or any football club.
           </p>
 
           {/* Quick Footer Links Including Labeled "QR Code" */}

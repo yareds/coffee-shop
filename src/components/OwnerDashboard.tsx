@@ -8,9 +8,9 @@ import { motion, AnimatePresence } from "motion/react";
 import { MatchAuditEntry } from "../types";
 import HattrickLogoModal from "./HattrickLogoModal";
 import PredictionQRCodePage from "./PredictionQRCodePage";
-import fayyoHeroBannerImg from "../assets/images/fayyo_hero_english_only_1796910594768.jpg";
-import fayyoLogoThemedImg from "../assets/images/fayyo_cafe_logo_themed_1796908475003.jpg";
-import fayyoLogoLightImg from "../assets/images/fayyo_cafe_logo_light_1796908475953.jpg";
+import fayyoHeroBannerImg from "../assets/images/fayyo_hero_final_trio_1797003680755.jpg";
+import { FayyoStandaloneLogo, FAYYO_LOGO_SRC } from "./HattrickLogo";
+import BunaLogo from "./BunaLogo";
 
 interface MatchPlayer {
   name: string;
@@ -1798,7 +1798,7 @@ export default function OwnerDashboard() {
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Photorealistic night stadium artwork featuring Bukayo Saka and Erling Haaland in matchday action with the DSTV + COFFEE headline and Fayyo Café branding.
+                  Photorealistic night stadium artwork featuring Bukayo Saka, Bruno Fernandes, and Erling Haaland in matchday action with the DSTV + COFFEE headline and Fayyo Café branding.
                 </p>
               </div>
 
@@ -1812,163 +1812,57 @@ export default function OwnerDashboard() {
               </a>
             </div>
 
-            {/* Card 2: Forest Green Theme Logo */}
+            {/* Card 2: Official Standalone Logo (Pure White Text PNG) */}
             <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
               <div>
-                <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#123924] border border-amber-500/30 mb-3 flex items-center justify-center">
-                  <img
-                    src={fayyoLogoThemedImg}
-                    alt="Fayyo Café Forest Green Theme Logo"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+                <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#1a3e29] border border-[#295a3d] mb-3 flex items-center justify-center p-3">
+                  <FayyoStandaloneLogo theme="dark" className="h-full" alt="Fayyo Café Official Standalone Logo" />
                 </div>
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Forest Green Theme Logo</h4>
+                  <h4 className="font-bold text-white text-sm">Official Standalone Logo</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
-                    Theme JPG
+                    3000×3000 PNG
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Official Fayyo Coffee Shop emblem adapted to the highland forest-green, emerald leaf, and Ethiopian gold website theme.
+                  High-contrast transparent PNG featuring the traditional Ethiopian ceramic coffee cup, golden rising steam, and pure white (#FFFFFF) Fayyo Cafe lettering with no enclosing frame.
                 </p>
               </div>
 
               <a
-                href={fayyoLogoThemedImg}
-                download="fayyo-cafe-logo-themed.jpg"
+                href={FAYYO_LOGO_SRC}
+                download="fayyo-cafe-logo-white-text.png"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Download size={14} />
-                <span>Download Theme Logo</span>
+                <span>Download Official PNG</span>
               </a>
             </div>
 
-            {/* Card 3: Original Reference Logo */}
+            {/* Card 3: Horizontal Header Lockup Preview */}
             <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
               <div>
-                <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#1c0d04] border border-stone-600 mb-3 flex items-center justify-center">
-                  <img
-                    src="/assets/aistudio/image_248fde60.png"
-                    alt="Fayyo Café Original Espresso Logo"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
+                <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#1a3e29] border border-[#295a3d] mb-3 flex items-center justify-center p-4">
+                  <BunaLogo size="sm" theme="dark" variant="horizontal" />
                 </div>
                 <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Original Reference Logo</h4>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-800 text-stone-300 border border-stone-700">
-                    Master PNG
-                  </span>
-                </div>
-                <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  The original rich roasted-espresso Fayyo Coffee Shop reference emblem with gold ring, steaming latte cup, leaves, and coffee beans.
-                </p>
-              </div>
-
-              <a
-                href="/assets/aistudio/image_248fde60.png"
-                download="fayyo-cafe-logo-original.png"
-                className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
-              >
-                <Download size={14} />
-                <span>Download Master PNG</span>
-              </a>
-            </div>
-
-            {/* Card 4: Light Cream Theme Logo */}
-            <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
-              <div>
-                <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#faf7f2] border border-stone-300 mb-3 flex items-center justify-center">
-                  <img
-                    src={fayyoLogoLightImg}
-                    alt="Fayyo Café Light Cream Logo"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-                <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Light Print Logo</h4>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-800 text-stone-300 border border-stone-700">
-                    High-Res JPG
-                  </span>
-                </div>
-                <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Light warm-ivory variant with deep forest-green script and gold accents ideal for menus, cup sleeves, and printed flyers.
-                </p>
-              </div>
-
-              <a
-                href={fayyoLogoLightImg}
-                download="fayyo-cafe-logo-light.jpg"
-                className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
-              >
-                <Download size={14} />
-                <span>Download Light Logo</span>
-              </a>
-            </div>
-
-            {/* Card 5: Scalable Vector SVG (Light) */}
-            <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
-              <div>
-                <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#faf7f2] border border-stone-300 mb-3 flex items-center justify-center p-3">
-                  <img
-                    src="/hattrick-coffee-logo.svg"
-                    alt="Fayyo Café Light Vector SVG"
-                    referrerPolicy="no-referrer"
-                    className="max-h-full w-full object-contain"
-                  />
-                </div>
-                <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Scalable SVG (Light)</h4>
+                  <h4 className="font-bold text-white text-sm">Header Brand Lockup</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-800">
-                    Vector SVG
+                    Web & Digital
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Infinite resolution horizontal bilingual lockup for Adobe Illustrator, CorelDraw, Figma, billboard printing, and signage.
+                  Highland forest-green presentation pairing the standalone white-text Fayyo Café logo with pure white typography and warm gold Hawassa, Ethiopia subtitle.
                 </p>
               </div>
 
               <a
-                href="/hattrick-coffee-logo.svg"
-                download="fayyo-cafe-logo.svg"
+                href={FAYYO_LOGO_SRC}
+                download="fayyo-cafe-logo-white-text.png"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
-                <span>Download Light SVG</span>
-              </a>
-            </div>
-
-            {/* Card 6: Scalable Vector SVG (Dark) */}
-            <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
-              <div>
-                <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-[#0c0a09] border border-amber-500/30 mb-3 flex items-center justify-center p-3">
-                  <img
-                    src="/hattrick-coffee-logo-dark.svg"
-                    alt="Fayyo Café Dark Vector SVG"
-                    referrerPolicy="no-referrer"
-                    className="max-h-full w-full object-contain"
-                  />
-                </div>
-                <div className="flex items-center justify-between">
-                  <h4 className="font-bold text-white text-sm">Scalable SVG (Dark)</h4>
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
-                    Vector SVG
-                  </span>
-                </div>
-                <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Dark mode vector with imperial gold gradients and cream typography optimized for dark screens and digital displays.
-                </p>
-              </div>
-
-              <a
-                href="/hattrick-coffee-logo-dark.svg"
-                download="fayyo-cafe-logo-dark.svg"
-                className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
-              >
-                <Download size={14} />
-                <span>Download Dark SVG</span>
+                <span>Download White-Text PNG</span>
               </a>
             </div>
 

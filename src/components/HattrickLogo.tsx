@@ -1,6 +1,43 @@
-import React, { useState } from "react";
-import fayyoLogoThemed from "../assets/images/fayyo_cafe_logo_themed_1796908475003.jpg";
-import fayyoLogoLight from "../assets/images/fayyo_cafe_logo_light_1796908475953.jpg";
+import React from "react";
+
+export const FAYYO_LOGO_WHITE_TEXT_SRC = "/assets/fayyo-logo-white-text.png";
+export const FAYYO_LOGO_GREEN_TEXT_SRC = "/assets/aistudio/Brown_Coffee_Shop_Logo__1__3f326527.png";
+export const FAYYO_LOGO_SRC = FAYYO_LOGO_WHITE_TEXT_SRC;
+
+interface FayyoStandaloneLogoProps {
+  className?: string;
+  alt?: string;
+  theme?: "dark" | "light";
+}
+
+/**
+ * Renders the exact standalone Fayyo Café transparent PNG logo
+ * without distorting or adding any enclosing border, circle, badge, or frame.
+ * Tightly frames only the non-empty artwork bounds (1200x1920 within the 3000x3000 canvas)
+ * at an exact 1:1 natural scale so the logo stays large, crisp, and proportional.
+ * Uses pure white (#FFFFFF) FAYYO CAFE text on dark backgrounds and original green text on light backgrounds.
+ */
+export const FayyoStandaloneLogo: React.FC<FayyoStandaloneLogoProps> = ({
+  className = "h-24",
+  alt = "Fayyo Café",
+  theme = "dark",
+}) => {
+  const src = theme === "light" ? FAYYO_LOGO_GREEN_TEXT_SRC : FAYYO_LOGO_WHITE_TEXT_SRC;
+
+  return (
+    <span
+      className={`relative inline-block aspect-[5/8] overflow-hidden shrink-0 select-none ${className}`}
+    >
+      <img
+        src={src}
+        alt={alt}
+        referrerPolicy="no-referrer"
+        draggable={false}
+        className="absolute max-w-none w-[250%] h-[156.25%] -left-[75%] -top-[25.42%] pointer-events-none select-none"
+      />
+    </span>
+  );
+};
 
 interface HattrickLogoProps {
   size?: "xs" | "sm" | "md" | "lg" | "xl" | "hero";
@@ -19,22 +56,20 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   onClick,
   variant = "horizontal",
 }) => {
-  const [imageError, setImageError] = useState(false);
-
-  // Exact 3:2 proportioned sizing so the official Fayyo Café emblem stays prominent without distortion or cropping
-  const logoBadgeSizeClass = {
-    xs: "h-10 w-[60px] rounded-lg",
-    sm: "h-14 w-[84px] sm:h-16 sm:w-[96px] rounded-xl",
-    md: "h-[68px] w-[102px] min-[360px]:h-[76px] min-[360px]:w-[114px] min-[400px]:h-[86px] min-[400px]:w-[129px] sm:h-[92px] sm:w-[138px] md:h-[96px] md:w-[144px] lg:h-[112px] lg:w-[168px] rounded-xl sm:rounded-2xl",
-    lg: "h-28 w-[168px] sm:h-36 sm:w-[216px] md:h-40 md:w-[240px] rounded-2xl",
-    xl: "h-36 w-[216px] sm:h-44 sm:w-[264px] rounded-3xl",
-    hero: "h-44 w-[264px] sm:h-56 sm:w-[336px] rounded-3xl",
+  // Responsive heights for the standalone 5:8 Fayyo Café logo artwork
+  const logoHeightClass = {
+    xs: "h-11",
+    sm: "h-16 sm:h-[72px]",
+    md: "h-[78px] min-[360px]:h-[84px] min-[400px]:h-[92px] sm:h-[98px] md:h-[104px] lg:h-[116px]",
+    lg: "h-40 sm:h-44 md:h-48",
+    xl: "h-48 sm:h-56",
+    hero: "h-56 sm:h-64",
   }[size];
 
   const titleSizeClass = {
     xs: "text-sm tracking-tight",
     sm: "text-lg sm:text-xl tracking-tight",
-    md: "text-[21px] min-[360px]:text-[23px] min-[400px]:text-[26px] sm:text-[30px] md:text-[32px] lg:text-[38px] tracking-tight",
+    md: "text-[21px] min-[360px]:text-[23px] min-[400px]:text-[26px] sm:text-[29px] md:text-[31px] lg:text-[36px] tracking-tight",
     lg: "text-2xl sm:text-3xl md:text-4xl tracking-tight",
     xl: "text-3xl sm:text-4xl lg:text-5xl tracking-tight",
     hero: "text-4xl sm:text-5xl lg:text-6xl tracking-tight",
@@ -52,31 +87,21 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   const gapClass = {
     xs: "gap-2",
     sm: "gap-2.5 sm:gap-3",
-    md: "gap-2 min-[360px]:gap-2.5 min-[400px]:gap-3 sm:gap-3.5 md:gap-4",
+    md: "gap-2.5 min-[400px]:gap-3 sm:gap-3.5 md:gap-4",
     lg: "gap-3.5 sm:gap-5",
     xl: "gap-4 sm:gap-6",
     hero: "gap-5 sm:gap-7",
   }[size];
 
-  const primaryLogoSrc = theme === "light" ? fayyoLogoLight : fayyoLogoThemed;
-  const fallbackLogoSrc =
-    theme === "light"
-      ? "/assets/aistudio/fayyo_logo_light.jpg"
-      : "/assets/aistudio/fayyo_logo_themed.jpg";
+  const resolvedTheme = theme === "light" ? "light" : "dark";
 
-  // Frameless Official Fayyo Café Emblem preserved in exact 3:2 proportions with zero cropping
+  // Standalone unmodified-layout Fayyo Café logo — pure white #FFFFFF text on dark surfaces, no enclosing border/circle/frame
   const LogoEmblem = (
-    <div
-      className={`relative aspect-[3/2] ${logoBadgeSizeClass} overflow-hidden shrink-0 select-none transition-transform duration-300 group-hover:scale-[1.03] flex items-center justify-center`}
-    >
-      <img
-        src={!imageError ? primaryLogoSrc : fallbackLogoSrc}
-        alt="Fayyo Café Official Logo"
-        referrerPolicy="no-referrer"
-        onError={() => setImageError(true)}
-        className="w-full h-full object-contain"
-      />
-    </div>
+    <FayyoStandaloneLogo
+      theme={resolvedTheme}
+      className={`${logoHeightClass} transition-transform duration-300 group-hover:scale-[1.03]`}
+      alt="Fayyo Café"
+    />
   );
 
   if (variant === "icon-only") {
@@ -90,10 +115,11 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
     );
   }
 
-  // Refined high-contrast brand typography colors
-  const textColorTitle = theme === "light" ? "text-[#122b1c]" : "text-[#FFFDF9]";
-  const textColorLocation = theme === "light" ? "text-[#2d824d]" : "text-[#E5BE57]";
-  const dividerColor = theme === "light" ? "bg-[#c9982e]/60" : "bg-[#E5BE57]/55";
+  // High-contrast pure white (#FFFFFF) brand title on dark surfaces
+  const textColorTitle = resolvedTheme === "light" ? "text-[#1a3e29]" : "text-white";
+  const textHoverTitle = resolvedTheme === "light" ? "group-hover:text-[#1e6a2a]" : "group-hover:text-[#F7E6B8]";
+  const textColorLocation = resolvedTheme === "light" ? "text-[#2d824d]" : "text-[#D8B86A]";
+  const dividerColor = resolvedTheme === "light" ? "bg-[#2d824d]/45" : "bg-[#D8B86A]/55";
 
   if (variant === "vertical") {
     return (
@@ -103,14 +129,8 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
       >
         {LogoEmblem}
 
-        <span
-          className={`font-serif font-extrabold mt-3.5 transition-colors group-hover:text-[#F7E6B8] leading-none ${titleSizeClass} ${textColorTitle}`}
-        >
-          Fayyo Café
-        </span>
-
         {showLocation && (
-          <div className="flex items-center justify-center gap-2.5 mt-2">
+          <div className="flex items-center justify-center gap-2.5 mt-3">
             <span className={`h-px w-5 sm:w-7 ${dividerColor}`} aria-hidden="true" />
             <span
               className={`font-sans font-bold uppercase leading-none ${locationSizeClass} ${textColorLocation}`}
@@ -124,9 +144,6 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
     );
   }
 
-  // Horizontal Brand Lockup:
-  // [ FAYYO CAFÉ EMBLEM ]  Fayyo Café
-  //                        HAWASSA, ETHIOPIA
   return (
     <div
       onClick={onClick}
@@ -136,7 +153,7 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
 
       <div className="flex flex-col justify-center min-w-0">
         <span
-          className={`font-serif font-extrabold transition-colors group-hover:text-[#F7E6B8] leading-[1.08] whitespace-nowrap ${titleSizeClass} ${textColorTitle}`}
+          className={`font-serif font transition-colors leading-[1.08] whitespace-nowrap ${titleSizeClass} ${textColorTitle} ${textHoverTitle}`}
         >
           Fayyo Café
         </span>
