@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Tv, Sparkles, Download, Maximize2 } from "lucide-react";
-import fayyoHeroBannerImg from "../assets/images/fayyo_hero_final_trio_1797003680755.jpg";
+import fayyoHeroBannerImg from "../assets/images/fayyo_coffee_hero_trio_1797263772401.jpg";
 
 interface HattrickHeroBannerProps {
   isAdmin?: boolean;
@@ -30,7 +30,7 @@ export const HattrickHeroBanner: React.FC<HattrickHeroBannerProps> = ({
         {/* Master Realistic Graphic Asset */}
         <img
           src={fayyoHeroBannerImg}
-          alt="Fayyo Café - DSTV + COFFEE Hawassa Ethiopia"
+          alt="Fayyo Coffee - DSTV + COFFEE Hawassa Ethiopia"
           referrerPolicy="no-referrer"
           className="w-full h-full object-cover sm:object-contain object-center transition-transform duration-700 group-hover:scale-[1.01]"
         />
@@ -102,13 +102,13 @@ export const HattrickHeroBanner: React.FC<HattrickHeroBannerProps> = ({
               <div className="flex items-center gap-2">
                 <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
                 <span className="font-bold text-sm tracking-wide">
-                  FAYYO CAFÉ • Official 16:9 Hero Graphic (1376x768)
+                  FAYYO COFFEE • Official 16:9 Hero Graphic (1376x768)
                 </span>
               </div>
               <div className="flex items-center gap-2">
                 <a
                   href={fayyoHeroBannerImg}
-                  download="fayyo-cafe-dstv-hero-banner.jpg"
+                  download="fayyo-coffee-dstv-hero-banner.jpg"
                   className="px-3 py-1.5 rounded-lg bg-cyan-500 hover:bg-cyan-400 text-stone-950 text-xs font-bold flex items-center gap-1.5 transition-colors"
                 >
                   <Download size={13} />
@@ -126,7 +126,7 @@ export const HattrickHeroBanner: React.FC<HattrickHeroBannerProps> = ({
             <div className="w-full rounded-2xl overflow-hidden border border-cyan-500/40 shadow-2xl bg-black">
               <img
                 src={fayyoHeroBannerImg}
-                alt="Fayyo Café Hero Full Graphic"
+                alt="Fayyo Coffee Hero Full Graphic"
                 referrerPolicy="no-referrer"
                 className="w-full h-auto max-h-[80vh] object-contain mx-auto"
               />

@@ -1,7 +1,7 @@
 import React from "react";
 
-export const FAYYO_LOGO_WHITE_TEXT_SRC = "/assets/fayyo-logo-white-text.png";
-export const FAYYO_LOGO_GREEN_TEXT_SRC = "/assets/aistudio/Brown_Coffee_Shop_Logo__1__3f326527.png";
+export const FAYYO_LOGO_WHITE_TEXT_SRC = "/assets/fayyo-coffee-logo-dark.png";
+export const FAYYO_LOGO_GREEN_TEXT_SRC = "/assets/fayyo-coffee-logo-light.png";
 export const FAYYO_LOGO_SRC = FAYYO_LOGO_WHITE_TEXT_SRC;
 
 interface FayyoStandaloneLogoProps {
@@ -11,29 +11,26 @@ interface FayyoStandaloneLogoProps {
 }
 
 /**
- * Renders the exact standalone Fayyo Café transparent PNG logo
+ * Renders the standalone Fayyo Coffee transparent PNG logo
  * without distorting or adding any enclosing border, circle, badge, or frame.
- * Tightly frames only the non-empty artwork bounds (1200x1920 within the 3000x3000 canvas)
- * at an exact 1:1 natural scale so the logo stays large, crisp, and proportional.
- * Uses pure white (#FFFFFF) FAYYO CAFE text on dark backgrounds and original green text on light backgrounds.
+ * Preserves the exact native proportions of the traditional Ethiopian ceramic cup,
+ * warm rising steam, and FAYYO COFFEE typography with stylized coffee-bean O's.
  */
 export const FayyoStandaloneLogo: React.FC<FayyoStandaloneLogoProps> = ({
   className = "h-24",
-  alt = "Fayyo Café",
+  alt = "Fayyo Coffee",
   theme = "dark",
 }) => {
   const src = theme === "light" ? FAYYO_LOGO_GREEN_TEXT_SRC : FAYYO_LOGO_WHITE_TEXT_SRC;
 
   return (
-    <span
-      className={`relative inline-block aspect-[5/8] overflow-hidden shrink-0 select-none ${className}`}
-    >
+    <span className={`inline-flex items-center justify-center shrink-0 select-none ${className}`}>
       <img
         src={src}
         alt={alt}
         referrerPolicy="no-referrer"
         draggable={false}
-        className="absolute max-w-none w-[250%] h-[156.25%] -left-[75%] -top-[25.42%] pointer-events-none select-none"
+        className="h-full w-auto object-contain pointer-events-none select-none"
       />
     </span>
   );
@@ -56,51 +53,51 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   onClick,
   variant = "horizontal",
 }) => {
-  // Responsive heights for the standalone 5:8 Fayyo Café logo artwork
+  // Responsive heights for the standalone Fayyo Coffee logo artwork
   const logoHeightClass = {
-    xs: "h-11",
-    sm: "h-16 sm:h-[72px]",
-    md: "h-[78px] min-[360px]:h-[84px] min-[400px]:h-[92px] sm:h-[98px] md:h-[104px] lg:h-[116px]",
-    lg: "h-40 sm:h-44 md:h-48",
-    xl: "h-48 sm:h-56",
-    hero: "h-56 sm:h-64",
+    xs: "h-12",
+    sm: "h-[78px] sm:h-[88px]",
+    md: "h-[92px] min-[360px]:h-[100px] min-[400px]:h-[108px] sm:h-[114px] md:h-[120px] lg:h-[134px]",
+    lg: "h-44 sm:h-52 md:h-56",
+    xl: "h-52 sm:h-64",
+    hero: "h-60 sm:h-72",
   }[size];
 
   const titleSizeClass = {
-    xs: "text-sm tracking-tight",
-    sm: "text-lg sm:text-xl tracking-tight",
-    md: "text-[21px] min-[360px]:text-[23px] min-[400px]:text-[26px] sm:text-[29px] md:text-[31px] lg:text-[36px] tracking-tight",
-    lg: "text-2xl sm:text-3xl md:text-4xl tracking-tight",
-    xl: "text-3xl sm:text-4xl lg:text-5xl tracking-tight",
-    hero: "text-4xl sm:text-5xl lg:text-6xl tracking-tight",
+    xs: "text-[19px] tracking-normal",
+    sm: "text-[23px] sm:text-[26px] tracking-normal",
+    md: "text-[26px] min-[360px]:text-[28px] min-[400px]:text-[31px] sm:text-[35px] md:text-[38px] lg:text-[44px] tracking-normal",
+    lg: "text-[32px] sm:text-[38px] md:text-[44px] tracking-normal",
+    xl: "text-[38px] sm:text-[46px] lg:text-[54px] tracking-normal",
+    hero: "text-[44px] sm:text-[54px] lg:text-[64px] tracking-normal",
   }[size];
 
   const locationSizeClass = {
-    xs: "text-[7px] tracking-[0.14em]",
-    sm: "text-[9px] sm:text-[10.5px] tracking-[0.16em]",
-    md: "text-[9.5px] min-[400px]:text-[10.5px] sm:text-[11px] md:text-xs tracking-[0.16em] min-[400px]:tracking-[0.18em] sm:tracking-[0.22em]",
-    lg: "text-[11px] sm:text-xs md:text-sm tracking-[0.2em]",
-    xl: "text-xs sm:text-sm tracking-[0.22em]",
-    hero: "text-sm sm:text-base tracking-[0.24em]",
+    xs: "text-[6.5px] tracking-[0.13em]",
+    sm: "text-[8.5px] sm:text-[9.5px] tracking-[0.15em]",
+    md: "text-[8.5px] min-[360px]:text-[9px] min-[400px]:text-[9.5px] sm:text-[10px] md:text-[11px] tracking-[0.15em] min-[400px]:tracking-[0.17em] sm:tracking-[0.2em]",
+    lg: "text-[10px] sm:text-[11px] md:text-xs tracking-[0.18em]",
+    xl: "text-[11px] sm:text-xs tracking-[0.2em]",
+    hero: "text-xs sm:text-sm tracking-[0.22em]",
   }[size];
 
   const gapClass = {
-    xs: "gap-2",
-    sm: "gap-2.5 sm:gap-3",
-    md: "gap-2.5 min-[400px]:gap-3 sm:gap-3.5 md:gap-4",
-    lg: "gap-3.5 sm:gap-5",
-    xl: "gap-4 sm:gap-6",
-    hero: "gap-5 sm:gap-7",
+    xs: "gap-2.5",
+    sm: "gap-3 sm:gap-3.5",
+    md: "gap-3 min-[360px]:gap-3.5 min-[400px]:gap-4 sm:gap-4 md:gap-[18px] lg:gap-5",
+    lg: "gap-4 sm:gap-6",
+    xl: "gap-5 sm:gap-7",
+    hero: "gap-6 sm:gap-8",
   }[size];
 
   const resolvedTheme = theme === "light" ? "light" : "dark";
 
-  // Standalone unmodified-layout Fayyo Café logo — pure white #FFFFFF text on dark surfaces, no enclosing border/circle/frame
+  // Standalone Fayyo Coffee logo — pure white #FFFFFF text on dark surfaces, no enclosing border/circle/frame
   const LogoEmblem = (
     <FayyoStandaloneLogo
       theme={resolvedTheme}
       className={`${logoHeightClass} transition-transform duration-300 group-hover:scale-[1.03]`}
-      alt="Fayyo Café"
+      alt="Fayyo Coffee"
     />
   );
 
@@ -153,9 +150,9 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
 
       <div className="flex flex-col justify-center min-w-0">
         <span
-          className={`font-serif font transition-colors leading-[1.08] whitespace-nowrap ${titleSizeClass} ${textColorTitle} ${textHoverTitle}`}
+          className={`font-script font-normal transition-colors leading-[1.12] whitespace-nowrap pr-1 ${titleSizeClass} ${textColorTitle} ${textHoverTitle}`}
         >
-          Fayyo Café
+          Fayyo Coffee
         </span>
 
         {showLocation && (

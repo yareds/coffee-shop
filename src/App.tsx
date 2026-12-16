@@ -435,7 +435,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto w-full">
           {/* Row 1: Prominent Brand Lockup + Primary Controls */}
           <div className="flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
-            {/* Prominent Official Fayyo Café Standalone Logo & Lockup */}
+            {/* Prominent Official Fayyo Coffee Standalone Logo & Lockup */}
             <div className="min-w-0 shrink-0 py-0.5">
               <BunaLogo size="md" theme="dark" onClick={() => setActiveTab("prize")} />
             </div>
@@ -460,7 +460,7 @@ export default function App() {
                     type="button"
                     onClick={() => setIsLogoModalOpen(true)}
                     className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/60 hover:bg-black/80 border border-amber-500/50 text-amber-300 text-xs font-semibold transition-all shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
-                    title="Admin: View & Download Official Fayyo Café Brand Assets"
+                    title="Admin: View & Download Official Fayyo Coffee Brand Assets"
                   >
                     <Sparkles size={13} className="text-amber-400 animate-pulse shrink-0" />
                     <span>Logo Asset</span>
@@ -525,7 +525,7 @@ export default function App() {
             </div>
           </div>
 
-          {/* Row 2 (< sm, Guest): Dedicated Mobile Sign-In Strip so Row 1 showcases the full-size Fayyo Café logo */}
+          {/* Row 2 (< sm, Guest): Dedicated Mobile Sign-In Strip so Row 1 showcases the full-size Fayyo Coffee logo */}
           {authUser.role === 'guest' && (
             <div className="sm:hidden flex items-center justify-between gap-2 mt-2 pt-2 border-t border-[#295a3d]/75 w-full min-w-0">
               <span className="text-[11px] font-medium text-stone-300 truncate">
@@ -579,7 +579,7 @@ export default function App() {
                     type="button"
                     onClick={() => setIsLogoModalOpen(true)}
                     className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-black/55 hover:bg-black/80 border border-amber-500/50 text-amber-300 text-[11px] font-semibold transition-all shadow-sm cursor-pointer shrink-0 whitespace-nowrap"
-                    title="Admin: View & Download Official Fayyo Café Brand Assets"
+                    title="Admin: View & Download Official Fayyo Coffee Brand Assets"
                   >
                     <Sparkles size={12} className="text-amber-400 shrink-0" />
                     <span>Assets</span>
@@ -1002,7 +1002,7 @@ export default function App() {
           />
           <p className="font-sans italic text-[#42bd6c] font-light tracking-wide mt-1">"First Buna, Then the Kickoff.</p>
           <p className="max-w-md mx-auto leading-relaxed text-stone-300">
-            Fayyo Café celebrates the ancient coffee heritage of Ethiopia alongside weekend matchday culture. Inspired by the highlands of Kaffa, Sidamo, and Yirgacheffe.
+            Fayyo Coffee celebrates the ancient coffee heritage of Ethiopia alongside weekend matchday culture. Inspired by the highlands of Kaffa, Sidamo, and Yirgacheffe.
           </p>
 
           {/* Quick Footer Links Including Labeled "QR Code" */}

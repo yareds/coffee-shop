@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Download, X, Eye, Image as ImageIcon, Tv } from "lucide-react";
-import fayyoHeroBannerImg from "../assets/images/fayyo_hero_final_trio_1797003680755.jpg";
+import fayyoHeroBannerImg from "../assets/images/fayyo_coffee_hero_trio_1797263772401.jpg";
 import { FayyoStandaloneLogo, FAYYO_LOGO_SRC } from "./HattrickLogo";
 import BunaLogo from "./BunaLogo";
 
@@ -33,13 +33,13 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
             <span className="w-2.5 h-2.5 rounded-full bg-cyan-400 animate-pulse" />
             <div>
               <h2 className="text-lg font-bold text-white tracking-wide flex items-center gap-2">
-                FAYYO CAFÉ Brand Asset Suite
+                FAYYO COFFEE Brand Asset Suite
                 <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30">
                   Official Assets
                 </span>
               </h2>
               <p className="text-xs text-stone-400">
-                Hawassa, Ethiopia • Café & Sports Lounge Corporate Identity
+                Hawassa, Ethiopia • Coffee & Sports Lounge Corporate Identity
               </p>
             </div>
           </div>
@@ -62,7 +62,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
             }`}
           >
             <ImageIcon size={14} />
-            <span>Official Standalone Logo (3000×3000 PNG)</span>
+            <span>Official Standalone Logo (Transparent PNG)</span>
           </button>
 
           <button
@@ -100,9 +100,9 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
           >
             {activeView === "official_logo" && (
               <div className="flex flex-col items-center gap-4">
-                <FayyoStandaloneLogo theme="dark" className="h-64 sm:h-72" alt="Fayyo Café Official Logo" />
+                <FayyoStandaloneLogo theme="dark" className="h-64 sm:h-72" alt="Fayyo Coffee Official Logo" />
                 <span className="text-[11px] font-mono text-amber-300 font-bold">
-                  Official Standalone Transparent PNG (Pure White Text) • 3000×3000 High Resolution
+                  Official Standalone Transparent PNG (Pure White Text) • High Resolution
                 </span>
               </div>
             )}
@@ -120,7 +120,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
               <div className="w-full flex flex-col items-center">
                 <img
                   src={fayyoHeroBannerImg}
-                  alt="Fayyo Café Realistic Matchday Hero Graphic"
+                  alt="Fayyo Coffee Realistic Matchday Hero Graphic"
                   referrerPolicy="no-referrer"
                   className="w-full max-h-[460px] object-contain rounded-xl shadow-2xl border border-cyan-500/30"
                 />
@@ -134,7 +134,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
           {/* Action Buttons Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <button
-              onClick={() => handleDownloadAsset(FAYYO_LOGO_SRC, "fayyo-cafe-logo-white-text.png")}
+              onClick={() => handleDownloadAsset(FAYYO_LOGO_SRC, "fayyo-coffee-logo-white-text.png")}
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 font-black text-xs transition-colors shadow-lg shadow-amber-500/20 cursor-pointer"
             >
               <Download className="w-4 h-4" />
@@ -142,7 +142,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
             </button>
 
             <button
-              onClick={() => handleDownloadAsset(fayyoHeroBannerImg, "fayyo-cafe-dstv-hero-banner.jpg")}
+              onClick={() => handleDownloadAsset(fayyoHeroBannerImg, "fayyo-coffee-dstv-hero-banner.jpg")}
               className="flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-stone-950 font-black text-xs transition-colors shadow-lg shadow-cyan-500/25 cursor-pointer"
             >
               <Download className="w-4 h-4" />
@@ -157,7 +157,7 @@ export const HattrickLogoModal: React.FC<HattrickLogoModalProps> = ({ isOpen, on
                 <span className="text-amber-400">☕</span> Standalone Brand Mark
               </h4>
               <p className="text-stone-400 leading-relaxed">
-                Preserved in its original standalone layout featuring the traditional Ethiopian ceramic coffee cup, rising golden steam, and pure white (#FFFFFF) Fayyo Cafe lettering.
+                Standalone Ethiopian traditional ceramic coffee cup with warm rising steam and pure white (#FFFFFF) FAYYO COFFEE typography featuring stylized coffee-bean O's.
               </p>
             </div>
 

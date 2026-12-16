@@ -8,7 +8,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { MatchAuditEntry } from "../types";
 import HattrickLogoModal from "./HattrickLogoModal";
 import PredictionQRCodePage from "./PredictionQRCodePage";
-import fayyoHeroBannerImg from "../assets/images/fayyo_hero_final_trio_1797003680755.jpg";
+import fayyoHeroBannerImg from "../assets/images/fayyo_coffee_hero_trio_1797263772401.jpg";
 import { FayyoStandaloneLogo, FAYYO_LOGO_SRC } from "./HattrickLogo";
 import BunaLogo from "./BunaLogo";
 
@@ -54,7 +54,7 @@ export default function OwnerDashboard() {
   const [awayTeam, setAwayTeam] = useState("");
   const [competition, setCompetition] = useState("Premier Matchday");
   const [kickoffDateTime, setKickoffDateTime] = useState("");
-  const [prizeDesc, setPrizeDesc] = useState("1 Year of Free Fayyo Café Single-Origin Coffee & Match Ball");
+  const [prizeDesc, setPrizeDesc] = useState("1 Year of Free Fayyo Coffee Single-Origin Coffee & Match Ball");
   const [playersList, setPlayersList] = useState<MatchPlayer[]>([
     { name: "", team: "home" },
     { name: "", team: "away" }
@@ -576,7 +576,7 @@ export default function OwnerDashboard() {
             <span className="text-xs font-mono text-stone-300">Staff Operations</span>
           </div>
           <h2 className="text-2xl font-bold font-serif-display text-white tracking-tight">
-            Fayyo Café & Matchday Management
+            Fayyo Coffee & Matchday Management
           </h2>
           <p className="text-xs text-stone-300 mt-0.5">
             Manage Premier League prediction matches, customer entries, prize vouchers, and results settlement.
@@ -1760,10 +1760,10 @@ export default function OwnerDashboard() {
                 <span className="text-xs font-mono text-stone-300">Brand Identity Suite</span>
               </div>
               <h3 className="text-xl font-bold font-serif-display text-white">
-                Fayyo Café • Official Brand & Graphic Assets
+                Fayyo Coffee • Official Brand & Graphic Assets
               </h3>
               <p className="text-xs text-stone-300 mt-0.5 max-w-xl leading-relaxed">
-                High-resolution Fayyo Café logos adapted to the forest-green and gold identity, 16:9 matchday banners, and vector SVGs for merchandise, signage, and social media.
+                High-resolution Fayyo Coffee logos adapted to the forest-green and gold identity, 16:9 matchday banners, and print-ready assets for merchandise, signage, and social media.
               </p>
             </div>
 
@@ -1786,7 +1786,7 @@ export default function OwnerDashboard() {
                 <div className="w-full aspect-[16/9] rounded-xl overflow-hidden bg-black border border-cyan-500/30 mb-3 flex items-center justify-center">
                   <img
                     src={fayyoHeroBannerImg}
-                    alt="Fayyo Café Realistic Hero Banner"
+                    alt="Fayyo Coffee Realistic Hero Banner"
                     referrerPolicy="no-referrer"
                     className="w-full h-full object-cover"
                   />
@@ -1798,13 +1798,13 @@ export default function OwnerDashboard() {
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Photorealistic night stadium artwork featuring Bukayo Saka, Bruno Fernandes, and Erling Haaland in matchday action with the DSTV + COFFEE headline and Fayyo Café branding.
+                  Photorealistic night stadium artwork featuring Bukayo Saka, Bruno Fernandes, and Erling Haaland in matchday action with the DSTV + COFFEE headline and Fayyo Coffee branding.
                 </p>
               </div>
 
               <a
                 href={fayyoHeroBannerImg}
-                download="fayyo-cafe-dstv-hero-banner.jpg"
+                download="fayyo-coffee-dstv-hero-banner.jpg"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Download size={14} />
@@ -1816,22 +1816,22 @@ export default function OwnerDashboard() {
             <div className="bg-[#122b1c] rounded-2xl border border-[#295a3d] p-4 flex flex-col justify-between">
               <div>
                 <div className="w-full aspect-[3/2] max-h-48 rounded-xl overflow-hidden bg-[#1a3e29] border border-[#295a3d] mb-3 flex items-center justify-center p-3">
-                  <FayyoStandaloneLogo theme="dark" className="h-full" alt="Fayyo Café Official Standalone Logo" />
+                  <FayyoStandaloneLogo theme="dark" className="h-full" alt="Fayyo Coffee Official Standalone Logo" />
                 </div>
                 <div className="flex items-center justify-between">
                   <h4 className="font-bold text-white text-sm">Official Standalone Logo</h4>
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-950 text-amber-300 border border-amber-800">
-                    3000×3000 PNG
+                    Transparent PNG
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  High-contrast transparent PNG featuring the traditional Ethiopian ceramic coffee cup, golden rising steam, and pure white (#FFFFFF) Fayyo Cafe lettering with no enclosing frame.
+                  High-contrast transparent PNG featuring the traditional Ethiopian ceramic coffee cup, warm rising steam, and pure white (#FFFFFF) FAYYO COFFEE lettering with coffee-bean O's.
                 </p>
               </div>
 
               <a
                 href={FAYYO_LOGO_SRC}
-                download="fayyo-cafe-logo-white-text.png"
+                download="fayyo-coffee-logo-white-text.png"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Download size={14} />
@@ -1852,13 +1852,13 @@ export default function OwnerDashboard() {
                   </span>
                 </div>
                 <p className="text-xs text-stone-300 mt-1 leading-relaxed">
-                  Highland forest-green presentation pairing the standalone white-text Fayyo Café logo with pure white typography and warm gold Hawassa, Ethiopia subtitle.
+                  Highland forest-green presentation pairing the standalone white-text Fayyo Coffee logo with pure white typography and warm gold Hawassa, Ethiopia subtitle.
                 </p>
               </div>
 
               <a
                 href={FAYYO_LOGO_SRC}
-                download="fayyo-cafe-logo-white-text.png"
+                download="fayyo-coffee-logo-white-text.png"
                 className="mt-4 w-full py-2 px-3 rounded-xl bg-stone-800 hover:bg-stone-700 text-stone-200 text-xs font-bold flex items-center justify-center gap-2 transition-colors border border-stone-700"
               >
                 <Download size={14} />
@@ -1887,7 +1887,7 @@ export default function OwnerDashboard() {
                 Prediction Slip QR Code & Print Manager
               </h3>
               <p className="text-xs text-stone-300 mt-0.5 max-w-xl leading-relaxed">
-                Copy the direct prediction slip URL, toggle the center logo emblem, download a high-resolution PNG, or print counter standees for Fayyo Café tables.
+                Copy the direct prediction slip URL, toggle the center logo emblem, download a high-resolution PNG, or print counter standees for Fayyo Coffee tables.
               </p>
             </div>
           </div>

@@ -7,7 +7,7 @@ interface FayyoSealSvgProps {
 }
 
 /**
- * Pure, resolution-independent vector emblem for Fayyo Cafe.
+ * Pure, resolution-independent vector emblem for Fayyo Coffee.
  * Renders razor-sharp at any screen density or dimension without JPEG artifacts or distortion.
  */
 export const FayyoSealSvg: React.FC<FayyoSealSvgProps> = ({
@@ -68,7 +68,7 @@ export const FayyoSealSvg: React.FC<FayyoSealSvgProps> = ({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       role="img"
-      aria-label="Fayyo Cafe Official Logo"
+      aria-label="Fayyo Coffee Official Logo"
       preserveAspectRatio="xMidYMid meet"
       className={className}
       shapeRendering="geometricPrecision"
@@ -224,11 +224,11 @@ export const FayyoSealSvg: React.FC<FayyoSealSvgProps> = ({
         Fayyo
       </text>
 
-      {/* Centered Subtitle: "— CAFE —" */}
+      {/* Centered Subtitle: "— COFFEE —" */}
       <line
-        x1="76"
+        x1="68"
         y1="319"
-        x2="126"
+        x2="108"
         y2="319"
         stroke={cafeTextFill}
         strokeWidth="2.5"
@@ -240,17 +240,17 @@ export const FayyoSealSvg: React.FC<FayyoSealSvgProps> = ({
         dx="0.14em"
         textAnchor="middle"
         fontFamily="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif"
-        fontSize="27"
+        fontSize="25"
         fontWeight="700"
-        letterSpacing="0.28em"
+        letterSpacing="0.22em"
         fill={cafeTextFill}
       >
-        CAFE
+        COFFEE
       </text>
       <line
-        x1="274"
+        x1="292"
         y1="319"
-        x2="324"
+        x2="332"
         y2="319"
         stroke={cafeTextFill}
         strokeWidth="2.5"

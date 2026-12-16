@@ -14,6 +14,7 @@ interface PredictionQRCodePageProps {
 }
 
 const QR_LOGO_STORAGE_KEY = "fayyo_qr_include_logo";
+const OFFICIAL_WEBSITE_URL = "https://fayyo-coffee.web.app";
 
 export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
   onBack,
@@ -43,22 +44,8 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
     });
   };
 
-  // Compute the live prediction slip URL
-  const [resolvedUrl, setResolvedUrl] = useState<string>(() => {
-    if (propTargetUrl) return propTargetUrl;
-    if (typeof window !== "undefined") {
-      const origin = window.location.origin;
-      // In production or preview, point directly to the #prize matchday slip
-      return `${origin}/#prize`;
-    }
-    return "https://fayyo-cafe.web.app/#prize";
-  });
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && !propTargetUrl) {
-      setResolvedUrl(`${window.location.origin}/#prize`);
-    }
-  }, [propTargetUrl]);
+  // Direct people to the official Fayyo website
+  const resolvedUrl = propTargetUrl || OFFICIAL_WEBSITE_URL;
 
   // Generate QR Code with high error correction and optional center emblem
   useEffect(() => {
@@ -87,19 +74,13 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
           if (ctx) {
             const logo = new Image();
             logo.crossOrigin = "anonymous";
-            logo.src = "/assets/aistudio/Brown_Coffee_Shop_Logo__1__3f326527.png";
+            logo.src = "/assets/fayyo-coffee-logo-light.png";
 
             await new Promise((resolve) => {
               logo.onload = () => {
-                // Tightly sample only the non-empty standalone artwork bounds (1200x1920 within 3000x3000)
-                // preserving exact original proportions with zero distortion and zero enclosing frame
-                const sx = 900;
-                const sy = 488;
-                const sw = 1200;
-                const sh = 1920;
-
                 const logoHeight = qrSize * 0.25; // ~180px
-                const logoWidth = logoHeight * (sw / sh); // ~112.5px exact 5:8 proportion
+                const aspect = logo.naturalWidth && logo.naturalHeight ? logo.naturalWidth / logo.naturalHeight : 698 / 1128;
+                const logoWidth = logoHeight * aspect;
                 const x = (qrSize - logoWidth) / 2;
                 const y = (qrSize - logoHeight) / 2;
                 const pad = 10;
@@ -109,8 +90,8 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
                 ctx.fillStyle = "#ffffff";
                 ctx.fillRect(x - pad, y - pad, logoWidth + pad * 2, logoHeight + pad * 2);
 
-                // Draw exact unmodified standalone Fayyo Café logo centered
-                ctx.drawImage(logo, sx, sy, sw, sh, x, y, logoWidth, logoHeight);
+                // Draw crisp standalone Fayyo Coffee logo centered
+                ctx.drawImage(logo, x, y, logoWidth, logoHeight);
                 ctx.restore();
                 resolve(true);
               };
@@ -163,7 +144,7 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
     if (!qrDataUrl) return;
     const a = document.createElement("a");
     a.href = qrDataUrl;
-    a.download = "fayyo-cafe-matchday-qr.png";
+    a.download = "fayyo-coffee-matchday-qr.png";
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -260,7 +241,7 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
             Scan to Open Prediction Slip
           </h1>
           <p className="font-mono font-bold text-amber-400 text-xs sm:text-sm uppercase tracking-widest mt-1.5">
-            Instant Mobile Entry • Fayyo Café
+            Instant Mobile Entry • Fayyo Coffee
           </p>
           <p className="text-xs sm:text-sm text-stone-300 max-w-md mx-auto mt-2 leading-relaxed">
             Point your phone camera at the QR code below to jump directly to this weekend's 3-leg football challenge. 100% free entry!
@@ -281,7 +262,7 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
             {qrDataUrl ? (
               <img
                 src={qrDataUrl}
-                alt="Fayyo Café Match Day Prediction Slip QR Code"
+                alt="Fayyo Coffee Match Day Prediction Slip QR Code"
                 referrerPolicy="no-referrer"
                 className="w-64 h-64 sm:w-80 sm:h-80 md:w-96 md:h-96 object-contain select-none print-qr-image"
               />
@@ -294,7 +275,7 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
             {/* Quiet-zone Bottom Tag for In-Store Counter Placement */}
             <div className="mt-2 text-center text-stone-800 font-mono font-bold text-[10px] tracking-wider uppercase border-t border-stone-200 pt-1.5 flex items-center justify-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
-              <span>FAYYO CAFÉ • PREDICTION SLIP</span>
+              <span>FAYYO COFFEE • PREDICTION SLIP</span>
             </div>
           </div>
 
@@ -371,6 +352,8 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
 
                 <a
                   href={resolvedUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   onClick={(e) => {
                     if (onBack) {
                       e.preventDefault();
@@ -379,7 +362,7 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
                   }}
                   className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-stone-950 text-xs font-bold transition-all cursor-pointer shadow-sm"
                 >
-                  <span>Open Slip</span>
+                  <span>Open Site</span>
                   <ExternalLink size={13} />
                 </a>
               </div>
@@ -429,7 +412,7 @@ export const PredictionQRCodePage: React.FC<PredictionQRCodePageProps> = ({
             <div>
               <h4 className="font-bold text-white text-sm">Cafe Table Stand & Counter Use</h4>
               <p className="text-stone-300 mt-0.5 leading-relaxed text-xs">
-                Print this code on acrylic counter displays, table tents, or to-go cup sleeves for patrons watching weekend matches live on DSTV at Fayyo Café Hawassa.
+                Print this code on acrylic counter displays, table tents, or to-go cup sleeves for patrons watching weekend matches live on DSTV at Fayyo Coffee Hawassa.
               </p>
             </div>
           </div>
