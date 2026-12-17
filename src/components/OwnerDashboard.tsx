@@ -54,7 +54,7 @@ export default function OwnerDashboard() {
   const [awayTeam, setAwayTeam] = useState("");
   const [competition, setCompetition] = useState("Premier Matchday");
   const [kickoffDateTime, setKickoffDateTime] = useState("");
-  const [prizeDesc, setPrizeDesc] = useState("1 Year of Free Fayyo Coffee Single-Origin Coffee & Match Ball");
+  const [prizeDesc, setPrizeDesc] = useState("Enjoy Free Fayyo Coffee While Watching the Match!");
   const [playersList, setPlayersList] = useState<MatchPlayer[]>([
     { name: "", team: "home" },
     { name: "", team: "away" }
@@ -308,7 +308,7 @@ export default function OwnerDashboard() {
           setHomeTeam("");
           setAwayTeam("");
           setKickoffDateTime("");
-          setPrizeDesc("");
+          setPrizeDesc("Enjoy Free Fayyo Coffee While Watching the Match!");
           setSaturdayWarning(null);
           setPlayersList([{ name: "", team: "home" }, { name: "", team: "away" }]);
           loadDashboardData();
@@ -1670,7 +1670,7 @@ export default function OwnerDashboard() {
                     <div className="p-3 rounded-xl bg-[#122b1c] border border-[#295a3d]">
                       <span className="text-stone-400 text-[10px] block">Prize Reward</span>
                       <span className="text-amber-300 font-bold mt-0.5 block">
-                        {claimResult.match?.prizeDescription || "Free Buna Coffee"}
+                        {claimResult.match?.prizeDescription || "Enjoy Free Fayyo Coffee While Watching the Match!"}
                       </span>
                     </div>
 

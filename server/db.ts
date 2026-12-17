@@ -435,7 +435,7 @@ export const INITIAL_STATE: AppState = {
       competition: "Premier Matchday Showcase",
       kickoffAt: "2026-10-24T16:30:00.000Z",
       status: "scheduled",
-      prizeDescription: "1 Year of Free Fayyo Coffee Single-Origin Coffee & Official Leather Football",
+      prizeDescription: "Enjoy Free Fayyo Coffee While Watching the Match!",
       players: [
         { name: "Bukayo Saka", team: "home" },
         { name: "Martin Odegaard", team: "home" },
@@ -456,7 +456,7 @@ export const INITIAL_STATE: AppState = {
       competition: "Premier League Fixture",
       kickoffAt: "2026-10-25T14:00:00.000Z",
       status: "scheduled",
-      prizeDescription: "Fayyo Coffee Hand-Roasted Coffee Selection & Handcrafted Sini Cup Set",
+      prizeDescription: "Enjoy Free Fayyo Coffee While Watching the Match!",
       players: [
         { name: "Cole Palmer", team: "home" },
         { name: "Nicolas Jackson", team: "home" },
@@ -477,7 +477,7 @@ export const INITIAL_STATE: AppState = {
       competition: "Premier League Matchday 8",
       kickoffAt: "2026-10-17T16:30:00.000Z",
       status: "settled",
-      prizeDescription: "1 Year of Free Fayyo Coffee Specialty Pour-Overs & VIP Ceremony Ticket",
+      prizeDescription: "Enjoy Free Fayyo Coffee While Watching the Match!",
       players: [
         { name: "Erling Haaland", team: "home" },
         { name: "Kevin De Bruyne", team: "home" },
@@ -834,7 +834,7 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
       }
 
       // 4. Prediction Matches
-      const matchSnap = await cols.predictionMatches.limit(1).get();
+      const matchSnap = await cols.predictionMatches.get();
       if (matchSnap.empty) {
         console.log("[Firestore Admin] Seeding predictionMatches collection...");
         const batch = db.batch();
@@ -842,6 +842,20 @@ export async function seedDatabaseIfEmpty(): Promise<void> {
           batch.set(cols.predictionMatches.doc(m.id), m);
         }
         await batch.commit();
+      } else {
+        const legacyRewardPattern = /1 Year of Free|Hand-Roasted Coffee Selection|Specialty Pour-Overs|Single-Origin Coffee|Fayyo Caf[eé]/i;
+        const batch = db.batch();
+        let hasUpdates = false;
+        for (const doc of matchSnap.docs) {
+          const data = doc.data() as PredictionMatch;
+          if (!data.prizeDescription || legacyRewardPattern.test(data.prizeDescription)) {
+            batch.update(doc.ref, { prizeDescription: "Enjoy Free Fayyo Coffee While Watching the Match!" });
+            hasUpdates = true;
+          }
+        }
+        if (hasUpdates) {
+          await batch.commit();
+        }
       }
 
       // 5. Registered Users
@@ -1358,7 +1372,7 @@ export async function savePredictionMatch(matchData: {
 
   const prizeDescription = (typeof matchData.prizeDescription === "string" && matchData.prizeDescription.trim())
     ? matchData.prizeDescription.trim()
-    : "1 Year of Free Fayyo Coffee Single-Origin Coffee & Official Leather Football";
+    : "Enjoy Free Fayyo Coffee While Watching the Match!";
 
   let warning: string | undefined;
   if (kickoffDate.getUTCDay() !== 6) {

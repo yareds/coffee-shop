@@ -696,7 +696,11 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                   </div>
                   <div>
                     <span className="text-[10px] font-mono uppercase text-amber-400 font-bold">Featured Matchday Reward</span>
-                    <p className="text-white font-semibold">{match.prizeDescription}</p>
+                    <p className="text-white font-semibold">
+                      {!match.prizeDescription || /1 Year of Free|Hand-Roasted Coffee Selection|Specialty Pour-Overs|Single-Origin Coffee|Fayyo Caf[eé]/i.test(match.prizeDescription)
+                        ? "Enjoy Free Fayyo Coffee While Watching the Match!"
+                        : match.prizeDescription}
+                    </p>
                   </div>
                 </div>
                 <span className="text-[11px] text-[#42bd6c] font-mono font-semibold self-start sm:self-auto">
@@ -799,7 +803,9 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                                 : "You won! Show this screen to the shop owner to collect your prize"}
                             </span>
                             <span className={`text-xs block ${userPrediction.prizeCollected ? "text-stone-300" : "text-stone-900 font-medium"}`}>
-                              {match.prizeDescription}
+                              {!match.prizeDescription || /1 Year of Free|Hand-Roasted Coffee Selection|Specialty Pour-Overs|Single-Origin Coffee|Fayyo Caf[eé]/i.test(match.prizeDescription)
+                                ? "Enjoy Free Fayyo Coffee While Watching the Match!"
+                                : match.prizeDescription}
                             </span>
                           </div>
                         </div>
@@ -1354,7 +1360,9 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                         <div>
                           <span className="text-[10px] font-mono text-stone-400 uppercase">Prize Entitlement</span>
                           <p className="text-white font-bold text-sm leading-snug">
-                            {m?.prizeDescription || "1 Year of Free Fayyo Coffee Single-Origin Coffee"}
+                            {!m?.prizeDescription || /1 Year of Free|Hand-Roasted Coffee Selection|Specialty Pour-Overs|Single-Origin Coffee|Fayyo Caf[eé]/i.test(m.prizeDescription)
+                              ? "Enjoy Free Fayyo Coffee While Watching the Match!"
+                              : m.prizeDescription}
                           </p>
                         </div>
 
@@ -1494,7 +1502,7 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                                 competition: "Match Day Challenge",
                                 kickoffAt: pred.submittedAt,
                                 status: isMatchSettled ? "settled" : "scheduled",
-                                prizeDescription: "Artisanal Coffee & Matchday Prize",
+                                prizeDescription: "Enjoy Free Fayyo Coffee While Watching the Match!",
                                 players: [],
                                 weekKey: "",
                                 createdAt: pred.submittedAt
@@ -1527,7 +1535,9 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                                     : "You won! Show this screen to the shop owner to collect your prize"}
                                 </span>
                                 <span className={`text-[11px] block ${pred.prizeCollected ? "text-stone-300" : "text-stone-900 font-medium"}`}>
-                                  {m?.prizeDescription || "Free Fayyo Coffee Single-Origin Coffee"}
+                                  {!m?.prizeDescription || /1 Year of Free|Hand-Roasted Coffee Selection|Specialty Pour-Overs|Single-Origin Coffee|Fayyo Caf[eé]/i.test(m.prizeDescription)
+                                    ? "Enjoy Free Fayyo Coffee While Watching the Match!"
+                                    : m.prizeDescription}
                                 </span>
                               </div>
                             </div>
@@ -1674,7 +1684,11 @@ export default function MatchDayPrize({ authUser, onOpenLogin }: MatchDayPrizePr
                     </h4>
 
                     <p className="text-xs text-stone-400">
-                      Prize: <strong className="text-stone-200">{m.prizeDescription}</strong>
+                      Prize: <strong className="text-stone-200">
+                        {!m.prizeDescription || /1 Year of Free|Hand-Roasted Coffee Selection|Specialty Pour-Overs|Single-Origin Coffee|Fayyo Caf[eé]/i.test(m.prizeDescription)
+                          ? "Enjoy Free Fayyo Coffee While Watching the Match!"
+                          : m.prizeDescription}
+                      </strong>
                     </p>
                   </div>
 

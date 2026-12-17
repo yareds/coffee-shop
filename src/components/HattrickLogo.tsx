@@ -64,12 +64,12 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
   }[size];
 
   const titleSizeClass = {
-    xs: "text-[19px] tracking-normal",
-    sm: "text-[23px] sm:text-[26px] tracking-normal",
-    md: "text-[26px] min-[360px]:text-[28px] min-[400px]:text-[31px] sm:text-[35px] md:text-[38px] lg:text-[44px] tracking-normal",
-    lg: "text-[32px] sm:text-[38px] md:text-[44px] tracking-normal",
-    xl: "text-[38px] sm:text-[46px] lg:text-[54px] tracking-normal",
-    hero: "text-[44px] sm:text-[54px] lg:text-[64px] tracking-normal",
+    xs: "text-[15px] tracking-normal",
+    sm: "text-[17px] sm:text-[19px] tracking-normal",
+    md: "text-[18px] min-[360px]:text-[20px] min-[400px]:text-[22px] sm:text-[26px] md:text-[29px] lg:text-[34px] tracking-normal",
+    lg: "text-[24px] sm:text-[29px] md:text-[34px] tracking-normal",
+    xl: "text-[29px] sm:text-[35px] lg:text-[42px] tracking-normal",
+    hero: "text-[35px] sm:text-[42px] lg:text-[50px] tracking-normal",
   }[size];
 
   const locationSizeClass = {
@@ -150,7 +150,7 @@ export const HattrickLogo: React.FC<HattrickLogoProps> = ({
 
       <div className="flex flex-col justify-center min-w-0">
         <span
-          className={`font-script font-normal transition-colors leading-[1.12] whitespace-nowrap pr-1 ${titleSizeClass} ${textColorTitle} ${textHoverTitle}`}
+          className={`font-script font-normal transition-colors leading-[1.12] whitespace-nowrap pr-1.5 ${titleSizeClass} ${textColorTitle} ${textHoverTitle}`}
         >
           Fayyo Coffee
         </span>
